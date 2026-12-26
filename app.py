@@ -1,5 +1,6 @@
 """LearnWise AI. All pages keep the same URLs, with a shorter learner navigation."""
 
+import logging
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -7,6 +8,8 @@ import streamlit as st
 from src.database import connect, marked
 from src.free_courses import extend_catalog, extend_model, select
 from src.home import home
+
+logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="LearnWise AI", page_icon="🎓", layout="wide")
 st.html(Path("assets/theme.css"))
@@ -89,6 +92,7 @@ if page.title in ["Find courses", "My roadmap", "Learner groups"]:
     try:
         S.model = matching_model()
     except (OSError, ValueError, ImportError):
+        logger.exception("Failed to load the recommendation model and catalog")
         st.error("Rebuild the model and catalog together with python build.py.")
         st.stop()
 
