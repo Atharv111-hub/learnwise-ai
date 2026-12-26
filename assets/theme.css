@@ -44,7 +44,7 @@ h1,h2,h3{letter-spacing:-.035em}
 /* The cover and course pictures are served locally, including on mobile. */
 .st-key-welcome{
   background-color:#151844;
-  background-image:linear-gradient(90deg,#0d0e38f5 0%,#101144c9 25%,#1819573d 52%, transparent 70%),url("/app/static/summit.png");
+  background-image:linear-gradient(90deg,#0d0e38f5 0%,#101144c9 25%,#1819573d 52%, transparent 70%),url("https://raw.githubusercontent.com/Atharv111-hub/learnwise-ai/main/static/summit.png");
   background-size:cover,100% auto;background-repeat:no-repeat;background-position:center,center 52%;
   border-radius:24px;overflow:hidden;color:white;isolation:isolate;
   border:1px solid #b2aaf14a;
@@ -70,7 +70,7 @@ h1,h2,h3{letter-spacing:-.035em}
 .featured a.course-tile{color:inherit;display:block;overflow:hidden;border:1px solid var(--edge);border-radius:17px;text-decoration:none;background:var(--wash);transition:transform .2s,border-color .2s}
 .featured a.course-tile:hover,.featured a.course-tile:focus-visible{border-color:#9b88ff;transform:translateY(-4px);text-decoration:none}
 .cover{display:block;position:relative;overflow:hidden;aspect-ratio:1.62}
-.cover:before{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;aspect-ratio:1;background-image:url("/app/static/subjects.png");background-size:201% auto}
+.cover:before{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;aspect-ratio:1;background-image:url("https://raw.githubusercontent.com/Atharv111-hub/learnwise-ai/main/static/subjects.png");background-size:201% auto}
 .python:before{background-position:0 0}
 .sql:before{background-position:100% 0}
 .cybersecurity:before{background-position:0 100%}
