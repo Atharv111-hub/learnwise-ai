@@ -2,7 +2,7 @@
 
 LearnWise AI helps students choose technical courses within their schedule and budget. It answers three questions. Which subjects attract enrollments in these samples? Which offerings match a new learner? What can they complete in the time available?
 
-[Final report](reports/Report.md) · [Sources and licenses](reports/Sources.md) · [Presentation and demo script](reports/Presentation.md)
+[Live app](https://atharv111-hub-learnwise-ai-app-qqycsd.streamlit.app/) · [Final report](reports/Report.md) · [Sources and licenses](reports/Sources.md) · [Presentation and demo script](reports/Presentation.md)
 
 ## Run locally
 
@@ -77,7 +77,7 @@ Open notebooks in VS Code with the Jupyter extension and the same Python environ
 
 ## Streamlit Community Cloud
 
-Create a GitHub repository with this folder's contents at the root, including data, models and .streamlit/config.toml. Keep the source and license notes. Exclude virtual environments and private data. At [Community Cloud](https://share.streamlit.io/) choose Create app, select the repository and branch, enter app.py and choose Python 3.12 in advanced settings. Deploy and inspect build logs. Verify the demo steps after deployment. The app needs no API keys. For persistent multi-user tracking add authenticated storage and a consent and retention policy. No public deployment is included.
+The live app is deployed at [LearnWise AI](https://atharv111-hub-learnwise-ai-app-qqycsd.streamlit.app/). To create another deployment, use [Community Cloud](https://share.streamlit.io/), select this repository and branch, enter app.py, and choose Python 3.12. The app needs no API keys. For persistent multi-user tracking add authenticated storage and a consent and retention policy.
 
 ## Session and test notes
 
