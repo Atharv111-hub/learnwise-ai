@@ -1,0 +1,9 @@
+slug,title,category,skills,difficulty,weeks
+python,CS50's Introduction to Programming with Python,Python,Python,Beginner,10
+sql,CS50's Introduction to Databases with SQL,SQL & Databases,SQL & Databases,Beginner,7
+x,CS50's Introduction to Computer Science,Computer Science,"Python, SQL & Databases, Web Development",Beginner,11
+ai,CS50's Introduction to Artificial Intelligence with Python,AI,"AI, Python, Machine Learning",Intermediate,7
+web,CS50's Web Programming with Python and JavaScript,Web Development,"Web Development, Python, JavaScript, SQL & Databases",Intermediate,9
+r,CS50's Introduction to Programming with R,Data Analytics,"R, Data Analytics",Beginner,7
+cybersecurity,CS50's Introduction to Cybersecurity,Cybersecurity,Cybersecurity,Beginner,5
+scratch,CS50's Introduction to Programming with Scratch,Computer Science,Scratch,Beginner,9

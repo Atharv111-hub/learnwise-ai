@@ -1,0 +1,144 @@
+/* Use the Streamlit foreground color so light and dark modes both work. */
+:root {
+  --edge:color-mix(in srgb, currentColor 13%, transparent);
+  --subtle:color-mix(in srgb, currentColor 68%, transparent);
+  --wash:color-mix(in srgb, currentColor 4%, transparent);
+}
+[data-testid=stMainBlockContainer]{max-width:1380px;padding:3.7rem clamp(24px,4.3vw,74px) 4rem}
+[data-testid=stSidebar]{border-right:1px solid var(--edge)}
+[data-testid=stSidebarUserContent]{padding:0 1.35rem 2rem}
+[data-testid=stSidebarHeader]{padding-bottom:.4rem}
+.brand{display:flex;align-items:center;font-size:1.55rem;font-weight:750;letter-spacing:-.85px;line-height:1;margin:2px 0 20px 7px}
+.brand em{font-style:normal;margin-left:5px;color:#9B88FF}
+.mark{display:grid;place-items:center;width:42px;height:42px;margin-right:12px;background:linear-gradient(130deg,#9182FF,#6152DF);border-radius:13px;box-shadow:0 4px 14px #5840ed35}
+.section-name,.overline{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.section-name{margin:12px 0 6px 14px;color:var(--subtle)}
+.st-key-menu,.st-key-menu [data-testid=stVerticalBlock]{gap:.35rem}
+[data-testid=stSidebar] [data-testid=stPageLink] a,
+[data-testid=stSidebar] summary{padding:12px 14px;gap:12px;border-radius:11px}
+[data-testid=stSidebar] [data-testid=stPageLink] a:hover{background:var(--wash)}
+[data-testid=stSidebar] [data-testid=stPageLink] a[aria-current=page]{
+  background:linear-gradient(112deg,#7260ef,#6551dc);color:white;box-shadow:0 3px 12px #3e27a82e
+}
+[data-testid=stSidebar] [data-testid=stPageLink] p,[data-testid=stSidebar] summary p{font-size:15px;font-weight:500}
+[data-testid=stSidebar] [data-testid=stIconMaterial]{font-size:21px}
+[data-testid=stSidebar] details{border:0}
+[data-testid=stSidebar] details[open]{background:var(--wash)}
+[data-testid=stSidebar] hr{margin:1rem .2rem}
+[data-testid=stSidebar] [data-testid=stSidebarUserContent]>div{gap:.35rem}
+h1,h2,h3{letter-spacing:-.035em}
+[data-testid=stMain] h1{font-size:clamp(30px,3.3vw,45px);line-height:1.12}
+[data-testid=stMain] h3{font-size:clamp(20px,1.75vw,25px)}
+[data-testid=stMain] button,[data-testid=stLinkButton] a{border-radius:10px;min-height:42px}
+[data-testid=stMain] [data-testid=stForm],
+[data-testid=stMain] [data-testid=stExpander] details,
+[data-testid=stMain] [data-testid=stVerticalBlockBorderWrapper][style*="border: 1px"]{border-color:var(--edge);border-radius:16px}
+[data-testid=stMain] [data-testid=stForm]{padding:1.25rem 1.5rem;background:var(--wash)}
+[data-testid=stMain] [data-testid=stExpander] summary{padding:14px 18px}
+[data-testid=stMain] [data-testid=stExpander] summary p{font-size:15px}
+[data-testid=stMetric]{border:1px solid var(--edge);border-radius:14px;background:var(--wash);padding:1rem}
+[data-testid=stMetricValue]{font-size:clamp(21px,2vw,32px);font-weight:650}
+[data-testid=stPlotlyChart]{border-radius:16px;overflow:hidden}
+[data-testid=stMain] [data-testid=stHorizontalBlock]{gap:1rem}
+[data-testid=stMainBlockContainer]{container-type:inline-size}
+/* The cover and course pictures are served locally, including on mobile. */
+.st-key-welcome{
+  background-color:#151844;
+  background-image:linear-gradient(90deg,#0d0e38f5 0%,#101144c9 25%,#1819573d 52%, transparent 70%),url("/app/static/summit.png");
+  background-size:cover,100% auto;background-repeat:no-repeat;background-position:center,center 52%;
+  border-radius:24px;overflow:hidden;color:white;isolation:isolate;
+  border:1px solid #b2aaf14a;
+  padding:clamp(30px,4cqw,60px) clamp(24px,4.5cqw,64px);
+}
+.overline{color:#92F9DD;letter-spacing:2.2px;font-size:clamp(10px,1.18cqw,13px);line-height:1.5}
+[data-testid=stMain] h1.question{font-size:clamp(36px,5.55cqw,74px);font-weight:750;letter-spacing:-.045em;line-height:1.025;color:white;padding:.95rem 0 .85rem}
+.question span{color:#B7ADFF}
+[data-testid=stMain] .st-key-welcome [data-testid=stHorizontalBlock]{max-width:372px;flex-wrap:nowrap;gap:12px}
+.st-key-welcome [data-testid=stPageLink] a{
+  padding:13px 8px;justify-content:center;gap:8px;border-radius:12px;
+  background:#18183b8c;border:1px solid #ffffff70;backdrop-filter:blur(10px);color:#fff;
+}
+.st-key-welcome [data-testid=stPageLink] a p{font-size:15px;font-weight:600;white-space:nowrap}
+.st-key-welcome [data-testid=stColumn]:first-child a{background:#fff;color:#211B4B;border-color:white}
+.st-key-welcome [data-testid=stPageLink] a:hover{background:#cbfff1;color:#101533;border-color:#cbfff1}
+.st-key-freeHeading{padding-top:1.1rem}
+[data-testid=stMain] h2.group-title{font-size:clamp(21px,2.6cqw,31px);line-height:1.25;padding:0}
+.st-key-freeHeading [data-testid=stPageLink] a{flex-direction:row-reverse;justify-content:flex-start;gap:6px;padding:5px 0;color:color-mix(in srgb, currentColor 42%, #9480fe)}
+.st-key-freeHeading [data-testid=stPageLink] a:hover{background:transparent;text-decoration:underline}
+.st-key-freeHeading [data-testid=stPageLink] p{font-weight:600;white-space:nowrap}
+.featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.75cqw,24px);margin-bottom:1rem}
+.featured a.course-tile{color:inherit;display:block;overflow:hidden;border:1px solid var(--edge);border-radius:17px;text-decoration:none;background:var(--wash);transition:transform .2s,border-color .2s}
+.featured a.course-tile:hover,.featured a.course-tile:focus-visible{border-color:#9b88ff;transform:translateY(-4px);text-decoration:none}
+.cover{display:block;position:relative;overflow:hidden;aspect-ratio:1.62}
+.cover:before{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;aspect-ratio:1;background-image:url("/app/static/subjects.png");background-size:201% auto}
+.python:before{background-position:0 0}
+.sql:before{background-position:100% 0}
+.cybersecurity:before{background-position:0 100%}
+.ai:before{background-position:100% 100%}
+.tile-info{display:flex;flex-direction:column;padding:15px clamp(12px,1.55cqw,22px) 17px;gap:6px}
+.tile-info strong{font-size:clamp(15px,1.75cqw,21px);letter-spacing:-.4px;line-height:1.3}
+.tile-info small{color:var(--subtle);font-size:clamp(12px,1.4cqw,15px)}
+.st-key-details{gap:10px}
+.st-key-details details[open]{background:var(--wash)}
+.st-key-resume{background:var(--wash)}
+@container(max-width:790px){
+  .featured{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-key-welcome{background-size:cover,cover;background-position:center,60% 55%}
+  .tile-info strong{font-size:17px}
+  .tile-info small{font-size:14px}
+}
+@container(max-width:600px){
+  .st-key-welcome{background-position:center,70% center;background-size:cover,cover;padding:24px 19px;border-radius:18px}
+  [data-testid=stMain] h1.question{font-size:clamp(27px,6.8cqw,36px);text-shadow:0 2px 12px #0e1132;line-height:1.1;padding:1rem 0 2.6rem}
+  .question span{color:#cfcbff}
+  .overline{font-size:10px;letter-spacing:1.45px}
+  .tile-info{padding:10px}
+  .tile-info strong{font-size:clamp(13px,3.65cqw,16px)}
+  .tile-info small{font-size:12px}
+  .featured{gap:11px}
+  [data-testid=stMain] .st-key-welcome [data-testid=stHorizontalBlock],
+  [data-testid=stMain] .st-key-freeHeading [data-testid=stHorizontalBlock]{flex-wrap:nowrap;gap:6px}
+  .st-key-welcome [data-testid=stColumn]{min-width:0!important;width:auto!important;flex:1!important}
+  .st-key-welcome [data-testid=stPageLink] a{padding:11px 3px}
+  .st-key-welcome [data-testid=stPageLink] a p{font-size:13px}
+  .st-key-freeHeading [data-testid=stColumn]:first-child{flex:1!important;min-width:0!important}
+  .st-key-freeHeading [data-testid=stColumn]:last-child{flex:0 0 80px!important;min-width:0!important}
+  .st-key-freeHeading [data-testid=stPageLink] p{font-size:13px}
+  [data-testid=stMain] h2.group-title{font-size:clamp(16px,5cqw,22px)}
+}
+@container(max-width:360px){
+  .st-key-welcome [data-testid=stIconMaterial]{display:none}
+}
+@media(max-width:700px){
+  [data-testid=stMainBlockContainer]{padding:3.8rem 15px 3rem}
+  [data-testid=stMain] [data-testid=stForm]{padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){.featured a.course-tile{transition:none}}
+/* Streamlit text nodes use an explicit color on each icon and link label. */
+.st-key-welcome [data-testid=stPageLink] a *,
+.st-key-freeHeading [data-testid=stPageLink] a *,
+.st-key-currentPage [data-testid=stPageLink] a *{color:inherit!important}
+.st-key-currentPage [data-testid=stPageLink] a,
+[data-testid=stSidebar] .st-key-currentPage [data-testid=stPageLink] a:hover{
+  background:linear-gradient(110deg,#7767F4,#664DDD);box-shadow:0 3px 12px #3e27a82e;color:#fff
+}
+[data-testid=stSidebar] [data-testid=stPageLink] a{padding:9px 14px}
+.st-key-welcome [data-testid=stPageLink] a{padding:9px 8px}
+[data-testid=stMain] h1.question{margin:5px 0;font-size:clamp(36px,5.7cqw,74px)}
+.group-title{margin:0}
+.st-key-freeHeading{padding-top:.8rem}
+.cover{aspect-ratio:1.41}
+.st-key-welcome{background-position:center,center 55%}
+@container(max-width:600px){
+  [data-testid=stMain] h1.question{font-size:clamp(26px,6.7cqw,36px)}
+  .st-key-welcome{background-position:center,65% center}
+  .st-key-welcome [data-testid=stPageLink] a{padding:8px 2px}
+}
+.mark{position:relative}
+.mark:before,.mark:after{content:"";position:absolute}
+.mark:before{width:25px;height:19px;bottom:8px;background:white;clip-path:polygon(0 0,45% 24%,45% 100%,0 75%,0 0,100% 0,100% 75%,55% 100%,55% 24%,100% 0)}
+.mark:after{width:14px;height:14px;top:5px;background:#9DFFE7;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+.st-key-details [data-testid=stButton] button{min-height:52px;border:1px solid var(--edge);background:var(--wash);border-radius:14px}
+.st-key-details [data-testid=stButton] button:hover{border-color:#8a76ff}
+.st-key-welcome{background-position:center,center 44%}
+@container(max-width:600px){.st-key-welcome{background-position:center,65% center}}

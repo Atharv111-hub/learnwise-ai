@@ -1,0 +1,401 @@
+interest,goal,level,weekly,budget,segment
+Web Development,Explore,Beginner,3,196,2
+Web Development,Explore,Beginner,1,0,2
+Python,Explore,Intermediate,4,0,2
+Python,Explore,Beginner,6,0,2
+Python,Explore,Beginner,7,1307,2
+Generative AI,Explore,Beginner,5,258,2
+Web Development,Explore,Intermediate,2,2210,2
+Web Development,Explore,Beginner,3,2288,2
+Python,Explore,Intermediate,5,0,2
+Cybersecurity,Explore,Beginner,3,0,2
+Data Science,Explore,Beginner,2,0,2
+Python,Explore,Beginner,1,0,2
+Web Development,Explore,Beginner,5,1406,2
+Python,Explore,Intermediate,5,0,2
+UI/UX,Explore,Beginner,1,0,2
+Web Development,Explore,Beginner,2,0,2
+Python,Explore,Beginner,1,1384,2
+Web Development,Explore,Beginner,2,0,2
+Web Development,Explore,Beginner,5,0,2
+Python,Explore,Beginner,1,3261,2
+Web Development,Explore,Intermediate,2,707,2
+Python,Explore,Beginner,2,11,2
+Web Development,Explore,Beginner,1,783,2
+Web Development,Explore,Beginner,5,2674,2
+Web Development,Explore,Beginner,6,0,2
+Web Development,Explore,Beginner,2,0,2
+Blockchain,Explore,Beginner,4,0,2
+Python,Explore,Beginner,4,0,2
+Web Development,Explore,Beginner,2,2198,2
+Python,Explore,Beginner,4,0,2
+Python,Explore,Intermediate,1,2719,2
+Web Development,Explore,Beginner,4,0,2
+Web Development,Explore,Beginner,5,0,2
+Web Development,Explore,Beginner,5,1209,2
+Web Development,Explore,Beginner,3,4281,2
+Web Development,Explore,Beginner,2,1748,2
+Data Analytics,Explore,Beginner,5,3155,2
+Web Development,Explore,Beginner,2,0,2
+Python,Explore,Beginner,2,118,2
+Python,Explore,Beginner,6,430,2
+Web Development,Explore,Beginner,9,766,2
+Web Development,Explore,Beginner,3,0,2
+Web Development,Explore,Beginner,2,0,2
+Python,Explore,Beginner,3,0,2
+Python,Explore,Beginner,6,0,2
+Python,Explore,Beginner,1,0,2
+Python,Explore,Intermediate,1,1341,2
+Web Development,Explore,Beginner,1,2460,2
+SQL & Databases,Explore,Intermediate,1,219,2
+Python,Explore,Intermediate,4,0,2
+IoT,Explore,Beginner,3,0,2
+Python,Explore,Beginner,2,0,2
+Python,Explore,Beginner,6,1626,2
+Web Development,Explore,Beginner,4,2377,2
+Python,Explore,Beginner,3,0,2
+Web Development,Explore,Beginner,1,0,2
+Python,Explore,Beginner,6,0,2
+Python,Explore,Beginner,2,1487,2
+Web Development,Explore,Beginner,1,0,2
+Python,Explore,Beginner,3,0,2
+Web Development,Explore,Beginner,5,326,2
+Python,Explore,Beginner,2,2932,2
+Web Development,Explore,Beginner,1,0,2
+Machine Learning,Explore,Beginner,2,0,2
+Python,Explore,Beginner,3,1692,2
+Python,Explore,Beginner,1,0,2
+Web Development,Explore,Beginner,1,1559,2
+Python,Explore,Beginner,1,0,2
+Web Development,Explore,Intermediate,6,0,2
+Python,Explore,Beginner,2,342,2
+Python,Explore,Beginner,4,0,2
+Mobile,Explore,Beginner,6,420,2
+Python,Explore,Intermediate,3,885,2
+Python,Explore,Beginner,3,0,2
+Web Development,Explore,Beginner,2,302,2
+Web Development,Explore,Beginner,3,0,2
+Web Development,Explore,Beginner,3,0,2
+Web Development,Explore,Beginner,3,0,2
+Python,Explore,Beginner,1,2313,2
+Web Development,Explore,Beginner,4,1608,2
+Web Development,Explore,Beginner,1,0,2
+Data Science,Explore,Beginner,4,774,2
+Web Development,Explore,Beginner,1,249,2
+Python,Explore,Beginner,3,2346,2
+Cloud,Explore,Beginner,6,608,2
+Python,Explore,Beginner,1,256,2
+Web Development,Explore,Beginner,3,2202,2
+Generative AI,Explore,Beginner,1,0,2
+Web Development,Explore,Beginner,2,367,2
+Web Development,Explore,Intermediate,2,0,2
+Web Development,Explore,Beginner,3,1369,2
+Python,Explore,Beginner,2,0,2
+Python,Explore,Beginner,4,0,2
+Cybersecurity,Explore,Beginner,7,0,2
+Python,Explore,Beginner,5,318,2
+Python,Explore,Beginner,5,1525,2
+DevOps,Explore,Beginner,5,1516,2
+Python,Explore,Beginner,2,0,2
+AI,Explore,Beginner,2,0,2
+Web Development,Explore,Beginner,1,0,2
+Data Analytics,Change careers,Intermediate,13,7137,3
+Data Analytics,Explore,Intermediate,9,7427,0
+SQL & Databases,Change careers,Beginner,13,6166,3
+SQL & Databases,Change careers,Beginner,11,7186,3
+Data Analytics,Change careers,Beginner,15,5170,3
+Data Analytics,Change careers,Beginner,14,7797,3
+Data Analytics,Change careers,Beginner,16,4675,3
+SQL & Databases,Change careers,Beginner,9,5102,3
+Data Analytics,Change careers,Beginner,11,7288,3
+SQL & Databases,Change careers,Beginner,11,6142,3
+Data Analytics,Change careers,Beginner,10,6099,3
+Data Analytics,Change careers,Beginner,8,6916,3
+Data Analytics,Change careers,Intermediate,17,6837,3
+SQL & Databases,Change careers,Beginner,13,6213,3
+SQL & Databases,Change careers,Beginner,11,2812,3
+Data Analytics,Change careers,Beginner,15,6803,3
+SQL & Databases,Change careers,Beginner,14,5439,3
+Data Analytics,Explore,Intermediate,8,5352,0
+SQL & Databases,Change careers,Beginner,16,4863,3
+Data Analytics,Change careers,Beginner,15,7520,3
+SQL & Databases,Change careers,Beginner,11,6706,3
+SQL & Databases,Change careers,Beginner,12,4783,3
+SQL & Databases,Change careers,Beginner,9,2846,3
+BI,Change careers,Beginner,13,9037,3
+SQL & Databases,Change careers,Beginner,11,3994,3
+Data Analytics,Change careers,Beginner,12,4315,3
+SQL & Databases,Change careers,Beginner,11,3138,3
+Data Analytics,Change careers,Beginner,9,3817,3
+SQL & Databases,Explore,Beginner,14,5138,3
+SQL & Databases,Change careers,Beginner,13,6590,3
+Data Analytics,Explore,Beginner,11,2864,3
+SQL & Databases,Change careers,Intermediate,13,7710,3
+AI,Change careers,Intermediate,11,5869,3
+Generative AI,Change careers,Intermediate,12,8490,3
+Data Analytics,Change careers,Beginner,14,4282,3
+Data Analytics,Change careers,Beginner,14,7143,3
+SQL & Databases,Explore,Beginner,9,4793,3
+SQL & Databases,Explore,Beginner,14,7802,3
+Data Analytics,Change careers,Beginner,17,4360,3
+Data Analytics,Change careers,Beginner,12,3368,3
+SQL & Databases,Explore,Intermediate,15,4997,3
+Data Analytics,Explore,Beginner,14,4628,3
+SQL & Databases,Explore,Intermediate,11,7660,3
+SQL & Databases,Change careers,Beginner,13,4345,3
+SQL & Databases,Change careers,Beginner,14,7437,3
+Generative AI,Change careers,Beginner,11,7214,3
+SQL & Databases,Change careers,Intermediate,11,3413,3
+Data Analytics,Change careers,Intermediate,11,7179,3
+Data Analytics,Change careers,Beginner,10,5619,3
+SQL & Databases,Change careers,Beginner,10,7764,3
+Data Analytics,Change careers,Beginner,14,5222,3
+Cloud,Change careers,Intermediate,13,6245,3
+SQL & Databases,Change careers,Beginner,11,5807,3
+Prompt Engineering,Change careers,Intermediate,14,6362,3
+Mobile,Change careers,Beginner,12,5670,3
+SQL & Databases,Change careers,Beginner,17,3788,3
+Data Analytics,Change careers,Beginner,11,5741,3
+Data Analytics,Change careers,Intermediate,11,5505,3
+SQL & Databases,Change careers,Beginner,14,4612,3
+Data Analytics,Change careers,Intermediate,10,5749,3
+Data Analytics,Change careers,Beginner,13,7050,3
+Data Science,Change careers,Beginner,11,7352,3
+Data Analytics,Change careers,Intermediate,11,4812,3
+SQL & Databases,Change careers,Beginner,13,3738,3
+SQL & Databases,Change careers,Beginner,13,5875,3
+Data Analytics,Change careers,Beginner,11,5862,3
+Data Analytics,Explore,Beginner,14,5042,3
+Data Analytics,Change careers,Beginner,14,9952,3
+SQL & Databases,Change careers,Beginner,11,7670,3
+SQL & Databases,Change careers,Beginner,12,2975,3
+Data Analytics,Change careers,Beginner,12,7138,3
+Python,Change careers,Beginner,13,5881,3
+Data Analytics,Change careers,Beginner,10,7935,3
+SQL & Databases,Change careers,Intermediate,10,6814,3
+Data Analytics,Change careers,Beginner,15,5375,3
+DevOps,Change careers,Beginner,11,2482,3
+Machine Learning,Explore,Beginner,7,6293,1
+SQL & Databases,Change careers,Beginner,13,6328,3
+Data Science,Explore,Beginner,12,7189,3
+SQL & Databases,Explore,Beginner,14,2738,3
+SQL & Databases,Explore,Beginner,14,6963,3
+SQL & Databases,Change careers,Beginner,11,7570,3
+Data Analytics,Change careers,Intermediate,10,8228,3
+Data Analytics,Change careers,Beginner,10,3666,3
+SQL & Databases,Change careers,Beginner,12,9431,3
+SQL & Databases,Change careers,Beginner,15,4541,3
+SQL & Databases,Change careers,Beginner,14,6521,3
+Data Analytics,Change careers,Intermediate,10,6462,3
+Data Analytics,Change careers,Beginner,16,6911,3
+SQL & Databases,Change careers,Beginner,11,5246,3
+SQL & Databases,Explore,Beginner,12,5995,3
+Data Analytics,Change careers,Intermediate,14,7608,3
+SQL & Databases,Change careers,Beginner,13,9151,3
+SQL & Databases,Change careers,Beginner,11,4304,3
+Full Stack,Change careers,Beginner,9,6683,3
+SQL & Databases,Change careers,Beginner,12,5343,3
+Data Analytics,Change careers,Beginner,13,4850,3
+Data Analytics,Change careers,Beginner,17,8659,3
+SQL & Databases,Change careers,Beginner,12,6451,3
+SQL & Databases,Change careers,Beginner,13,4202,3
+IoT,Certify,Intermediate,5,9143,0
+Cloud,Certify,Intermediate,6,9317,0
+BI,Certify,Intermediate,7,11046,0
+DevOps,Certify,Intermediate,7,11225,0
+DevOps,Certify,Intermediate,3,9323,0
+Cloud,Certify,Intermediate,4,12509,0
+Cloud,Certify,Intermediate,3,10069,0
+Cloud,Certify,Intermediate,5,12549,0
+DevOps,Certify,Intermediate,6,10827,0
+DevOps,Certify,Intermediate,5,9088,0
+DevOps,Explore,Intermediate,8,13163,0
+Cloud,Certify,Intermediate,5,12547,0
+Cloud,Certify,Intermediate,6,9972,0
+Cloud,Certify,Intermediate,3,13330,0
+Cloud,Certify,Intermediate,8,8895,0
+Cloud,Certify,Intermediate,5,11234,0
+DevOps,Certify,Intermediate,5,9449,0
+Cloud,Certify,Intermediate,5,14002,0
+Cloud,Certify,Intermediate,6,11975,0
+DevOps,Explore,Intermediate,1,13448,0
+DevOps,Certify,Intermediate,7,7955,0
+Cloud,Certify,Intermediate,9,12184,0
+DevOps,Explore,Intermediate,7,9910,0
+DevOps,Certify,Intermediate,12,12174,0
+DevOps,Certify,Intermediate,5,12896,0
+SQL & Databases,Certify,Intermediate,7,14107,0
+Data Science,Certify,Intermediate,9,8108,0
+Full Stack,Certify,Intermediate,3,9724,0
+DevOps,Certify,Intermediate,5,12964,0
+DevOps,Certify,Intermediate,6,10399,0
+Cloud,Certify,Intermediate,8,9318,0
+Cloud,Certify,Intermediate,6,10030,0
+DevOps,Certify,Intermediate,6,8909,0
+DevOps,Certify,Intermediate,6,12862,0
+DevOps,Certify,Intermediate,6,9606,0
+Data Analytics,Certify,Intermediate,7,9171,0
+DevOps,Certify,Intermediate,11,7255,0
+Generative AI,Certify,Intermediate,11,12504,0
+DevOps,Certify,Intermediate,6,9614,0
+Python,Explore,Intermediate,5,11105,0
+DevOps,Explore,Intermediate,5,9158,0
+Cloud,Certify,Intermediate,4,11440,0
+DevOps,Certify,Intermediate,5,13548,0
+Cloud,Certify,Intermediate,3,11373,0
+DevOps,Certify,Intermediate,5,10917,0
+Cloud,Certify,Intermediate,5,11569,0
+DevOps,Certify,Intermediate,6,11008,0
+IoT,Certify,Intermediate,4,7949,0
+DevOps,Certify,Intermediate,3,9054,0
+Cloud,Explore,Intermediate,4,14445,0
+DevOps,Certify,Intermediate,7,11053,0
+Data Science,Explore,Intermediate,8,9181,0
+DevOps,Certify,Intermediate,7,10052,0
+Prompt Engineering,Certify,Intermediate,3,7402,0
+Cloud,Certify,Intermediate,8,10674,0
+Cloud,Certify,Intermediate,6,10335,0
+Cloud,Certify,Intermediate,8,12197,0
+DevOps,Certify,Intermediate,5,10496,0
+Cloud,Certify,Intermediate,5,10005,0
+DevOps,Certify,Intermediate,6,8727,0
+Cloud,Explore,Intermediate,7,10029,0
+Cloud,Explore,Intermediate,9,10247,0
+Cloud,Certify,Intermediate,6,7065,0
+DevOps,Certify,Intermediate,4,10523,0
+Cloud,Certify,Intermediate,4,8546,0
+Cloud,Certify,Intermediate,9,6506,0
+Cloud,Certify,Intermediate,3,10412,0
+Cloud,Explore,Intermediate,4,11808,0
+Cloud,Certify,Intermediate,8,12355,0
+AI,Certify,Intermediate,7,9325,0
+SQL & Databases,Explore,Intermediate,5,11054,0
+Data Analytics,Certify,Intermediate,6,13618,0
+DevOps,Certify,Intermediate,7,9103,0
+Cloud,Explore,Intermediate,7,14389,0
+DevOps,Certify,Intermediate,5,12417,0
+Data Analytics,Explore,Intermediate,7,11488,0
+Cloud,Certify,Intermediate,5,12008,0
+Cloud,Certify,Intermediate,3,11948,0
+Cloud,Certify,Intermediate,9,9325,0
+DevOps,Certify,Intermediate,9,15226,0
+Cloud,Certify,Intermediate,5,12797,0
+DevOps,Certify,Intermediate,5,6954,0
+DevOps,Certify,Intermediate,7,9610,0
+Cloud,Certify,Intermediate,7,13428,0
+Cloud,Certify,Intermediate,8,9958,0
+Cloud,Certify,Intermediate,7,11872,0
+DevOps,Certify,Intermediate,2,12477,0
+DevOps,Explore,Intermediate,5,12656,0
+DevOps,Certify,Intermediate,6,10653,0
+Prompt Engineering,Explore,Intermediate,5,8389,0
+DevOps,Certify,Intermediate,5,11143,0
+Cloud,Certify,Intermediate,10,10121,0
+DevOps,Certify,Intermediate,5,12489,0
+IoT,Certify,Intermediate,10,11034,0
+Cloud,Certify,Intermediate,5,11298,0
+AI,Certify,Intermediate,2,7340,0
+Cloud,Certify,Intermediate,6,13177,0
+DevOps,Certify,Intermediate,5,10372,0
+DevOps,Certify,Intermediate,5,11911,0
+Machine Learning,Certify,Intermediate,2,9650,0
+Generative AI,Specialize,Intermediate,11,9786,1
+Machine Learning,Explore,Advanced,9,9970,1
+DevOps,Specialize,Advanced,8,8475,1
+Machine Learning,Specialize,Advanced,9,9495,1
+Machine Learning,Specialize,Advanced,9,10328,1
+Machine Learning,Explore,Intermediate,9,11085,0
+Generative AI,Specialize,Advanced,11,9847,1
+Machine Learning,Specialize,Advanced,10,7963,1
+Generative AI,Explore,Intermediate,4,3955,2
+Machine Learning,Explore,Advanced,8,9629,1
+Machine Learning,Specialize,Advanced,7,8679,1
+Machine Learning,Specialize,Advanced,7,7246,1
+Generative AI,Specialize,Advanced,11,8956,1
+Generative AI,Specialize,Advanced,6,8155,1
+Blockchain,Specialize,Intermediate,13,5014,1
+Machine Learning,Specialize,Advanced,7,9521,1
+Machine Learning,Explore,Advanced,7,10109,1
+Machine Learning,Specialize,Advanced,9,8105,1
+Machine Learning,Specialize,Intermediate,7,9651,1
+Mobile,Specialize,Advanced,5,7795,1
+Machine Learning,Specialize,Advanced,6,9705,1
+Machine Learning,Specialize,Advanced,8,8850,1
+Machine Learning,Specialize,Advanced,12,8258,1
+Generative AI,Specialize,Advanced,9,6674,1
+Generative AI,Specialize,Advanced,9,7825,1
+Machine Learning,Specialize,Intermediate,8,7695,1
+Machine Learning,Specialize,Advanced,8,6833,1
+Machine Learning,Explore,Advanced,7,12573,1
+Generative AI,Specialize,Advanced,8,10920,1
+Machine Learning,Specialize,Advanced,7,11151,1
+Machine Learning,Specialize,Advanced,7,10950,1
+Blockchain,Explore,Advanced,8,8482,1
+Generative AI,Specialize,Advanced,10,13541,1
+Machine Learning,Specialize,Advanced,8,6551,1
+Generative AI,Specialize,Advanced,11,11008,1
+Machine Learning,Specialize,Intermediate,8,11459,1
+Generative AI,Specialize,Advanced,9,7411,1
+Generative AI,Specialize,Advanced,11,8622,1
+Machine Learning,Specialize,Intermediate,13,8329,1
+Machine Learning,Specialize,Advanced,7,10647,1
+Machine Learning,Specialize,Advanced,10,11539,1
+Generative AI,Explore,Advanced,9,12643,1
+Machine Learning,Explore,Advanced,10,9626,1
+Generative AI,Specialize,Advanced,13,6020,1
+Data Analytics,Specialize,Intermediate,8,8496,1
+Machine Learning,Specialize,Advanced,12,7528,1
+Machine Learning,Specialize,Advanced,11,7043,1
+Machine Learning,Specialize,Intermediate,10,7611,1
+Mobile,Explore,Advanced,7,7713,1
+Machine Learning,Specialize,Advanced,7,9028,1
+Machine Learning,Specialize,Advanced,10,5586,1
+BI,Explore,Advanced,11,9082,1
+UI/UX,Specialize,Advanced,7,12373,1
+Generative AI,Specialize,Advanced,11,8269,1
+Machine Learning,Specialize,Intermediate,5,5391,1
+Generative AI,Specialize,Advanced,8,7137,1
+Machine Learning,Specialize,Intermediate,8,7184,1
+IoT,Specialize,Intermediate,10,9220,1
+Generative AI,Specialize,Advanced,15,9742,1
+Generative AI,Specialize,Advanced,8,7974,1
+Generative AI,Specialize,Advanced,10,8748,1
+Generative AI,Specialize,Advanced,13,7935,1
+Machine Learning,Specialize,Intermediate,8,8894,1
+Machine Learning,Specialize,Advanced,9,10610,1
+Generative AI,Specialize,Advanced,10,13057,1
+Generative AI,Specialize,Intermediate,7,8974,1
+Machine Learning,Specialize,Intermediate,7,4474,1
+Generative AI,Specialize,Advanced,5,4172,1
+Generative AI,Specialize,Advanced,12,7435,1
+DevOps,Specialize,Advanced,11,11207,1
+Machine Learning,Specialize,Advanced,10,4657,1
+Generative AI,Explore,Intermediate,10,9948,1
+Generative AI,Specialize,Advanced,8,11184,1
+Generative AI,Specialize,Intermediate,6,10118,1
+Machine Learning,Specialize,Advanced,9,8580,1
+Generative AI,Specialize,Advanced,10,6826,1
+Machine Learning,Specialize,Advanced,11,7539,1
+Machine Learning,Specialize,Advanced,9,6785,1
+Generative AI,Specialize,Advanced,9,7784,1
+Machine Learning,Specialize,Advanced,10,5150,1
+Machine Learning,Specialize,Intermediate,9,8486,1
+Machine Learning,Specialize,Intermediate,9,9224,1
+Machine Learning,Specialize,Advanced,8,9165,1
+Mobile,Specialize,Advanced,10,6210,1
+Generative AI,Specialize,Advanced,9,11312,1
+Machine Learning,Specialize,Advanced,8,7670,1
+AI,Specialize,Advanced,10,8464,1
+Generative AI,Specialize,Advanced,8,7566,1
+UI/UX,Specialize,Intermediate,12,8693,1
+Generative AI,Specialize,Intermediate,9,8135,1
+Generative AI,Specialize,Advanced,11,9536,1
+Generative AI,Explore,Advanced,11,6173,1
+Generative AI,Explore,Advanced,11,9327,1
+Generative AI,Explore,Advanced,11,7992,1
+Generative AI,Specialize,Advanced,7,9495,1
+Machine Learning,Specialize,Advanced,6,7352,1
+Machine Learning,Specialize,Advanced,9,7119,1
+Generative AI,Specialize,Advanced,13,9300,1
+Generative AI,Specialize,Advanced,6,8523,1
+Machine Learning,Explore,Advanced,5,9569,1
