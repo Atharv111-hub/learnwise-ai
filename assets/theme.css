@@ -142,3 +142,10 @@ h1,h2,h3{letter-spacing:-.035em}
 .st-key-details [data-testid=stButton] button:hover{border-color:#8a76ff}
 .st-key-welcome{background-position:center,center 44%}
 @container(max-width:600px){.st-key-welcome{background-position:center,65% center}}
+
+.st-key-account{max-width:470px;margin:2rem auto}
+.st-key-account [data-testid=stForm]{border:1px solid #9086fa44;padding:30px;border-radius:22px}
+.st-key-account h1{font-size:32px!important}
+.st-key-account [data-testid=stFormSubmitButton] button{margin-top:10px}
+.intro{color:#e3e5ff;max-width:440px;font-size:18px;line-height:1.5}
+@container(max-width:600px){.intro{font-size:14px;max-width:75%;text-shadow:0 1px 5px #000}.st-key-account{margin:0 auto}}
