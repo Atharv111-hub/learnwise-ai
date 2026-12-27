@@ -81,6 +81,26 @@ discover = [
     route("4_Recommendations", "Find courses", "search"),
     route("10_Free_Courses", "Free courses", "school"),
 ]
+
+
+def advisor():
+    from src.career import advisor as show
+
+    show()
+
+
+def assessment():
+    from src.assessment import quiz
+
+    quiz()
+
+
+discover.extend(
+    [
+        st.Page(advisor, title="Career advisor", icon=":material/work_outline:"),
+        st.Page(assessment, title="Skill assessment", icon=":material/quiz:"),
+    ]
+)
 learn = [
     route("5_Resolution_Planner", "My roadmap", "route"),
     route("7_Resolution_Tracker", "Progress", "task_alt"),
@@ -96,7 +116,13 @@ tools = [
 page = st.navigation(discover + learn + tools, position="hidden")
 
 
-if page.title in ["Find courses", "My roadmap", "Learner groups"] or (page.title == "Home" and any(k.startswith("profile_") for k in S)):
+if page.title in [
+    "Find courses",
+    "My roadmap",
+    "Learner groups",
+    "Career advisor",
+    "Skill assessment",
+] or (page.title == "Home" and any(k.startswith("profile_") for k in S)):
     try:
         S.model = matching_model()
     except (OSError, ValueError, ImportError):
@@ -161,7 +187,12 @@ with st.sidebar:
         st.html('<div class="section-name">Explore</div>')
         for item in discover:
             nav_link(item)
-        sidebar_chat = st.button("Ask LearnWise", key="sidebar_chat", icon=":material/chat:", use_container_width=True)
+        sidebar_chat = st.button(
+            "Ask LearnWise",
+            key="sidebar_chat",
+            icon=":material/chat:",
+            use_container_width=True,
+        )
         st.html('<div class="section-name">My learning</div>')
         for item in learn:
             nav_link(item)
@@ -212,54 +243,45 @@ with st.sidebar:
         st.caption(f"Selected catalog · {sample}")
 
 
-def course_reply(question, catalog, model_loader):
-    import re
-    from sklearn.metrics.pairwise import cosine_similarity
-
-    q = question.lower()
-    free = bool(re.search(r"\b(free|zero cost|no cost)\b", q))
-    plan = bool(re.search(r"\b(roadmap|plan|path)\b", q))
-    level = next((x for x in ("Beginner", "Intermediate", "Advanced")
-                  if x.lower() in q), None)
-    rows = catalog
-    if free:
-        rows = rows[rows.fee == "Free"]
-    elif re.search(r"\bpaid\b", q):
-        rows = rows[rows.fee == "Paid"]
-    if level:
-        rows = rows[rows.difficulty.isin([level, "All"])]
-    topic = re.sub(r"\b(i|want|to|learn|me|show|recommend|suggest|some|good|best|top|find|please|a|the|for|in|on|as|courses?|classes|free|paid|only|beginners?|intermediate|advanced|roadmap|plan|path|learning|give|make|create|zero|no|cost|can|you|how|do|start|with)\b", " ", q)
-    topic = " ".join(topic.split()).strip(" ?.! ")
-    if topic in ("hello", "hi", "help", "hey") or not (topic or free or level or plan or "paid" in q):
-        return "Try “Free Python for beginners” or “SQL roadmap”.", []
-    if topic and len(rows):
-        vectorizer, matrix = model_loader()
-        scores = cosine_similarity(vectorizer.transform([topic]), matrix[rows.index])[0]
-        rows = rows.assign(match=scores).query("match > 0").sort_values("match", ascending=False)
-    if rows.empty:
-        return "No matching listings. Try another topic or remove a filter.", []
-    picks = rows.drop_duplicates("title").head(3)
-    if plan:
-        picks = picks.sort_values("difficulty", key=lambda s: s.map(
-            {"Beginner": 0, "All": 1, "Intermediate": 2, "Advanced": 3}))
-        answer = "Suggested order below. Start with the first course, build a small project, then continue if needed. Use My roadmap for a weekly schedule."
-    else:
-        answer = "Here are matching courses. Check current pricing on the provider’s site."
-    return answer, list(picks.index)
-
-
 @st.dialog("LearnWise Assistant")
 def course_chat():
     history = S.setdefault("course_chat_history", [])
-    st.caption("Search the full catalog by topic, level or price. Try “Free Python for beginners” or “SQL roadmap”.")
+    st.caption(
+        "Search the full catalog by topic, level or price. Try “Free Python for beginners” or “SQL roadmap”."
+    )
+    from src.assistant import reply, coach
+
+    hint = st.pills(
+        "Try a question",
+        ["Free Python", "SQL roadmap", "Data Analyst", "मुफ्त पाइथन कोर्स"],
+        key="suggestion",
+        label_visibility="collapsed",
+    )
+    try:
+        key = st.secrets.get("OPENAI_API_KEY")
+    except FileNotFoundError:
+        key = None
+    external = key and st.checkbox(
+        "Send this question and matching titles to OpenAI for an extra study tip"
+    )
     with st.form("course_question", clear_on_submit=True):
         question = st.text_input("What would you like to learn?", max_chars=200)
         sent = st.form_submit_button("Ask", type="primary")
+    question = question.strip() or hint or ""
     if st.button("Clear chat"):
+        S.pop("chat_topic", None)
         history.clear()
     elif sent and question.strip():
         try:
-            answer, ids = course_reply(question, S.catalog, matching_model)
+            answer, ids, S.chat_topic = reply(
+                question, S.catalog, matching_model, S.get("chat_topic", "")
+            )
+            if external and ids:
+                try:
+                    tip = coach(question, list(S.catalog.loc[ids, "title"]), key)
+                    answer += "\n\nAI study tip · " + tip
+                except Exception:
+                    st.caption("Extra tip unavailable. Showing local matches.")
         except (OSError, ValueError, ImportError):
             st.error("Course search is unavailable. Try again later.")
         else:
@@ -269,7 +291,7 @@ def course_chat():
         with st.chat_message("user"):
             st.text(question)
         with st.chat_message("assistant"):
-            st.write(answer)
+            st.text(answer)
             for i in ids:
                 row = S.catalog.loc[i]
                 st.text(str(row.title))
@@ -290,8 +312,7 @@ with st.container(key="courseChatLauncher"):
 if sidebar_chat or floating_chat:
     course_chat()
 
-if d.empty and page.title != "Home":
+if d.empty and page.title not in ["Home", "Career advisor", "Skill assessment"]:
     st.info("No matches. Open Catalog settings to clear a filter or your search.")
     st.stop()
 page.run()
-
