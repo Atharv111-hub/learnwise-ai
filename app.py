@@ -151,6 +151,7 @@ with st.sidebar:
         st.html('<div class="section-name">Explore</div>')
         for item in discover:
             nav_link(item)
+        sidebar_chat = st.button("Ask LearnWise", key="sidebar_chat", icon=":material/chat:", use_container_width=True)
         st.html('<div class="section-name">My learning</div>')
         for item in learn:
             nav_link(item)
@@ -268,15 +269,16 @@ def course_chat():
 
 
 st.html("""<style>
-.st-key-courseChatLauncher {position:fixed!important;bottom:1rem;right:1rem;
+.st-key-courseChatLauncher {position:fixed!important;bottom:5rem;right:1rem;
 width:auto!important;z-index:990}
 .st-key-courseChatLauncher button {border-radius:2rem!important;color:white!important;
 background:linear-gradient(120deg,#5144cd,#7041b5)!important;
 box-shadow:0 5px 18px #21176a55;padding:.65rem 1.2rem!important}
 </style>""")
 with st.container(key="courseChatLauncher"):
-    if st.button("Ask LearnWise", icon=":material/chat:"):
-        course_chat()
+    floating_chat = st.button("Ask LearnWise", icon=":material/chat:")
+if sidebar_chat or floating_chat:
+    course_chat()
 
 if d.empty and page.title != "Home":
     st.info("No matches. Open Catalog settings to clear a filter or your search.")
