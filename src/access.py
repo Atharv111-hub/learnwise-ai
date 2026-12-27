@@ -54,6 +54,20 @@ def logout():
     st.session_state.clear()
 
 
+@st.cache_data(show_spinner=False)
+def summit_cover():
+    """Keep the landing illustration small and independent of GitHub's CDN."""
+    from base64 import b64encode
+    from io import BytesIO
+    from PIL import Image
+
+    with Image.open("static/summit.png") as image:
+        image.thumbnail((1440, 720))
+        buf = BytesIO()
+        image.save(buf, "WEBP", quality=78)
+    return b64encode(buf.getvalue()).decode("ascii")
+
+
 def gate():
     def brand():
         st.html(
@@ -61,20 +75,43 @@ def gate():
         )
 
     def landing():
-        a, b = st.columns([4, 1], vertical_alignment="center")
-        with a:
-            brand()
-        if b.button("Log in", key="header_login", use_container_width=True):
-            st.switch_page(login)
-        with st.container(key="welcome"):
+        try:
+            cover = summit_cover()
+        except (OSError, KeyError):
+            cover = ""
+        if cover:
+            st.html("<style>.st-key-introHero{--summit:url(data:image/webp;base64," + cover + ")}</style>")
+        with st.container(key="introHeader"):
+            a, b = st.columns([5, 1], vertical_alignment="center")
+            with a:
+                brand()
+            if b.button("Log in", key="header_login", use_container_width=True):
+                st.switch_page(login)
+        with st.container(key="introHero"):
             st.html(
-                '<div class="overline">✦　YOUR LEARNING PLAN</div><h1 class="question">Find a course.<br><span>Make time for it.</span></h1><p class="intro">Choose a skill and tell us how many hours you have. Get a weekly plan with time to practice.</p>'
+                """<div class="overline">✦　YOUR LEARNING PLAN</div>
+                <h1 class="question">Find your course.<br><span>Plan your week.</span></h1>
+                <p class="intro">Tell us what you want to learn and how much time you have. Get course matches and a weekly plan that fits.</p>"""
             )
             a, b = st.columns(2)
-            if a.button("Sign up", type="primary", use_container_width=True):
+            if a.button("Sign up", icon=":material/arrow_forward:", type="primary", use_container_width=True):
                 st.switch_page(register)
-            if b.button("Log in", key="hero_login", use_container_width=True):
-                st.switch_page(login)
+            if b.button("How it works", use_container_width=True):
+                explain()
+
+        st.html("""
+        <div class="lwSteps">
+          <div><b>01</b><strong>Find a match</strong><p>Filter by skill level, budget and topic.</p></div>
+          <div><b>02</b><strong>Build a roadmap</strong><p>Turn your available hours into weekly tasks.</p></div>
+          <div><b>03</b><strong>Track progress</strong><p>Check off tasks as you finish them.</p></div>
+        </div>""")
+
+    @st.dialog("How it works")
+    def explain():
+        st.write("For example, if you have three hours a week to learn Python, start with a free beginner course in **Find courses**.")
+        st.write("Open **My roadmap**, enter your weekly hours and choose a time frame. Use **Progress** to mark completed tasks.")
+        if st.button("Create an account", type="primary"):
+            st.switch_page(register)
 
     def form(create=False):
         brand()

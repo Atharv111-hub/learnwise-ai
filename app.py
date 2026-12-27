@@ -2,12 +2,10 @@
 
 import logging
 from pathlib import Path
-import pandas as pd
 import streamlit as st
 
 from src.access import ROOT, gate, logout
 from src.database import connect, marked
-from src.free_courses import extend_catalog, extend_model, select
 from src.home import home
 
 logger = logging.getLogger(__name__)
@@ -18,12 +16,16 @@ st.html(Path("assets/theme.css"))
 
 @st.cache_resource
 def load():
+    import pandas as pd
+    from src.free_courses import extend_catalog
+
     return extend_catalog(pd.read_csv("data/processed/catalog.csv"))
 
 
 @st.cache_resource(show_spinner="Loading course matching…")
 def matching_model():
     import joblib
+    from src.free_courses import extend_model
 
     return extend_model(load(), joblib.load("models/content.joblib"))
 
@@ -54,6 +56,8 @@ def exports(d, sample):
 S = st.session_state
 if "account" not in S:
     gate()
+
+from src.free_courses import select
 
 try:
     S.catalog = load()

@@ -149,3 +149,57 @@ h1,h2,h3{letter-spacing:-.035em}
 .st-key-account [data-testid=stFormSubmitButton] button{margin-top:10px}
 .intro{color:#e3e5ff;max-width:440px;font-size:18px;line-height:1.5}
 @container(max-width:600px){.intro{font-size:14px;max-width:75%;text-shadow:0 1px 5px #000}.st-key-account{margin:0 auto}}
+
+/* Public landing page */
+.st-key-introHeader .brand{margin:0}
+.st-key-introHeader [data-testid=stHorizontalBlock],
+.st-key-introHero [data-testid=stHorizontalBlock]{flex-wrap:nowrap!important}
+.st-key-introHeader [data-testid=stColumn]:first-child{flex:1!important;min-width:0!important}
+.st-key-introHeader [data-testid=stColumn]:last-child{flex:0 0 100px!important;min-width:0!important}
+.st-key-introHero{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:28px;
+ padding:clamp(32px,5cqw,74px);border:1px solid #b6aeff42;
+ background:linear-gradient(90deg,#0c0b34f2,#121041ba 36%,transparent 72%),
+ var(--summit,linear-gradient(115deg,#262257,#684cc2)) center 51%/cover;
+}
+.st-key-introHero .intro{max-width:46%;margin:0 0 8px}
+.st-key-introHero .question span{color:#bdb4ff}
+.st-key-introHero [data-testid=stHorizontalBlock]{max-width:354px;gap:12px}
+.st-key-introHero [data-testid=stColumn]{min-width:0!important;flex:1!important}
+.st-key-introHero button{min-height:50px;border-radius:14px;background:#110f36ad;color:white;border:1px solid #ffffff70}
+.st-key-introHero button[kind=primary]{background:#fff;color:#211751;border-color:white}
+.st-key-introHero button:hover{background:#acffe8;color:#111439;border-color:#acffe8}
+.lwSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.lwSteps>div{padding:22px;border-radius:20px;border:1px solid var(--edge);background:linear-gradient(130deg,#867aff12,var(--wash))}
+.lwSteps b{display:inline-block;font-size:13px;letter-spacing:1px;color:#9384ff;margin-right:12px}
+.lwSteps strong{font-size:19px;letter-spacing:-.4px}
+.lwSteps p{font-size:15px;color:var(--subtle);margin:8px 0 0}
+.st-key-introHero:after{content:"";position:absolute;pointer-events:none;top:12%;left:56%;width:3px;height:3px;
+ background:white;border-radius:50%;box-shadow:10vw 2vh white,6vw 8vh #aff,20vw -2vh white,24vw 14vh #fff,3vw -3vh #acf}
+@container(max-width:800px){
+ .lwSteps{grid-template-columns:1fr;gap:10px}
+ .lwSteps>div{padding:14px 18px}
+ .st-key-introHero .intro{max-width:64%;font-size:16px}
+}
+@container(max-width:540px){
+ .st-key-introHeader .brand{font-size:19px}
+ .st-key-introHeader .mark{transform:scale(.82);margin-right:4px}
+ .st-key-introHeader [data-testid=stColumn]:last-child{flex-basis:76px!important}
+ .st-key-introHero{padding:26px 16px 155px;border-radius:20px;
+ background:linear-gradient(#101039 0%,#101039 42%,transparent 78%),var(--summit,linear-gradient(#14133f,#6450c5)) 80% bottom/auto 55% no-repeat,#101039}
+ [data-testid=stMain] .st-key-introHero h1.question{font-size:clamp(25px,9cqw,42px);padding-bottom:.8rem}
+ .st-key-introHero .intro{max-width:100%;font-size:15px}
+ .st-key-introHero button{padding:6px 2px}
+ .st-key-introHero button p{font-size:14px}
+ .st-key-introHero [data-testid=stIconMaterial]{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes lwEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes lwStars{from{opacity:.15}to{opacity:1;transform:translateY(-5px)}}
+ .st-key-introHero .question,.lwSteps>div{animation:lwEnter .45s ease-out backwards}
+ .lwSteps>div:nth-child(2){animation-delay:.09s}
+ .lwSteps>div:nth-child(3){animation-delay:.18s}
+ .st-key-introHero:after{animation:lwStars 2.3s ease-in-out alternate 2}
+ .st-key-introHero button{transition:transform .18s ease,background-color .18s ease}
+ .st-key-introHero button:hover{transform:translateY(-2px)}
+}
