@@ -200,7 +200,86 @@ with st.sidebar:
     if sample != "Programming":
         st.caption(f"Selected catalog · {sample}")
 
+
+def course_reply(question, catalog, model_loader):
+    import re
+    from sklearn.metrics.pairwise import cosine_similarity
+
+    q = question.lower()
+    free = bool(re.search(r"\b(free|zero cost|no cost)\b", q))
+    plan = bool(re.search(r"\b(roadmap|plan|path)\b", q))
+    level = next((x for x in ("Beginner", "Intermediate", "Advanced")
+                  if x.lower() in q), None)
+    rows = catalog
+    if free:
+        rows = rows[rows.fee == "Free"]
+    elif re.search(r"\bpaid\b", q):
+        rows = rows[rows.fee == "Paid"]
+    if level:
+        rows = rows[rows.difficulty.isin([level, "All"])]
+    topic = re.sub(r"\b(i|want|to|learn|me|show|recommend|suggest|some|good|best|top|find|please|a|the|for|in|on|as|courses?|classes|free|paid|only|beginners?|intermediate|advanced|roadmap|plan|path|learning|give|make|create|zero|no|cost|can|you|how|do|start|with)\b", " ", q)
+    topic = " ".join(topic.split()).strip(" ?.! ")
+    if topic in ("hello", "hi", "help", "hey") or not (topic or free or level or plan or "paid" in q):
+        return "Try “Free Python for beginners” or “SQL roadmap”.", []
+    if topic and len(rows):
+        vectorizer, matrix = model_loader()
+        scores = cosine_similarity(vectorizer.transform([topic]), matrix[rows.index])[0]
+        rows = rows.assign(match=scores).query("match > 0").sort_values("match", ascending=False)
+    if rows.empty:
+        return "No matching listings. Try another topic or remove a filter.", []
+    picks = rows.drop_duplicates("title").head(3)
+    if plan:
+        picks = picks.sort_values("difficulty", key=lambda s: s.map(
+            {"Beginner": 0, "All": 1, "Intermediate": 2, "Advanced": 3}))
+        answer = "Suggested order below. Start with the first course, build a small project, then continue if needed. Use My roadmap for a weekly schedule."
+    else:
+        answer = "Here are matching courses. Check current pricing on the provider’s site."
+    return answer, list(picks.index)
+
+
+@st.dialog("LearnWise Assistant")
+def course_chat():
+    history = S.setdefault("course_chat_history", [])
+    st.caption("Search the full catalog by topic, level or price. Try “Free Python for beginners” or “SQL roadmap”.")
+    with st.form("course_question", clear_on_submit=True):
+        question = st.text_input("What would you like to learn?", max_chars=200)
+        sent = st.form_submit_button("Ask", type="primary")
+    if st.button("Clear chat"):
+        history.clear()
+    elif sent and question.strip():
+        try:
+            answer, ids = course_reply(question, S.catalog, matching_model)
+        except (OSError, ValueError, ImportError):
+            st.error("Course search is unavailable. Try again later.")
+        else:
+            history.insert(0, (question, answer, ids))
+            del history[10:]
+    for question, answer, ids in history:
+        with st.chat_message("user"):
+            st.text(question)
+        with st.chat_message("assistant"):
+            st.write(answer)
+            for i in ids:
+                row = S.catalog.loc[i]
+                st.text(str(row.title))
+                st.caption(f"{row.difficulty} · {row.fee} · {row.source}")
+                if str(row.url).startswith(("https://", "http://")):
+                    st.link_button("Open course ↗", row.url)
+
+
+st.html("""<style>
+.st-key-courseChatLauncher {position:fixed!important;bottom:1rem;right:1rem;
+width:auto!important;z-index:990}
+.st-key-courseChatLauncher button {border-radius:2rem!important;color:white!important;
+background:linear-gradient(120deg,#5144cd,#7041b5)!important;
+box-shadow:0 5px 18px #21176a55;padding:.65rem 1.2rem!important}
+</style>""")
+with st.container(key="courseChatLauncher"):
+    if st.button("Ask LearnWise", icon=":material/chat:"):
+        course_chat()
+
 if d.empty and page.title != "Home":
     st.info("No matches. Open Catalog settings to clear a filter or your search.")
     st.stop()
 page.run()
+
