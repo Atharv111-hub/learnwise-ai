@@ -119,6 +119,7 @@ def advisor():
         index=list(ROLES).index(s.get("career_role", "Data Analyst")),
     )
     s.career_role = target
+    s.db.put("career_role", target)
     required, project = ROLES[target]
     sequence = required.split("|")
     with st.expander("Analyze a PDF resume"):
@@ -151,6 +152,7 @@ def advisor():
     )
     if st.button("Save skills"):
         s.confirmed = list(known)
+        s.db.put("confirmed", s.confirmed)
         st.success("Skills confirmed.")
     gaps = [x for x in sequence if x not in known]
     hits = [x for x in sequence if x in known]

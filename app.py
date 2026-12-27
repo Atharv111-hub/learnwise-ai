@@ -4,7 +4,9 @@ import logging
 from pathlib import Path
 import streamlit as st
 
-from src.access import ROOT, gate, logout
+from src.access import ROOT, gate, logout, recovery_key, google_session
+from src.storage import ERRORS
+from src.database import restore
 from src.database import connect, marked
 from src.home import home
 
@@ -55,19 +57,35 @@ def exports(d, sample):
 
 S = st.session_state
 if "account" not in S:
+    google_session()
+if "account" not in S:
     gate()
 
 from src.free_courses import select
 
 try:
-    S.catalog = load()
+    if "catalog" not in S:
+        loading = st.empty()
+        loading.html(
+            '<div class="lwLoading" role="status">Preparing your course catalog…</div>'
+        )
+        S.catalog = load()
+        loading.empty()
 except (OSError, ValueError, ImportError):
     st.error(
         "Run python build.py from the project folder to rebuild the catalog and model."
     )
     st.stop()
 if "db" not in S:
-    S.db = connect(ROOT / (S.account + ".db"))
+    try:
+        S.db = connect(ROOT / (S.account + ".db"), S.account)
+        restore(S)
+    except ERRORS:
+        S.pop("db", None)
+        st.error(
+            "Account storage unavailable. Check your database connection and retry."
+        )
+        st.stop()
 S.setdefault("tracked", {})
 
 
@@ -122,7 +140,10 @@ if page.title in [
     "Learner groups",
     "Career advisor",
     "Skill assessment",
-] or (page.title == "Home" and any(k.startswith("profile_") for k in S)):
+] or (
+    page.title == "Home"
+    and (S.get("career_role") or any(k.startswith("profile_") for k in S))
+):
     try:
         S.model = matching_model()
     except (OSError, ValueError, ImportError):
@@ -174,7 +195,21 @@ def private_profile():
         st.caption(
             f"{len(marked(S.db,'favorites'))} saved courses · {len(S.tracked)} tracked plans"
         )
-        st.caption("Saved in this session only. Download progress before closing.")
+        try:
+            S.db.put("learner", S.learner)
+        except ERRORS:
+            st.error("Display name could not be saved.")
+        st.caption(
+            "PostgreSQL storage"
+            if S.db.online
+            else "Local storage may reset on cloud restart."
+        )
+        if not S.get("google") and st.button("Generate replacement recovery key"):
+            st.caption("Store this one-time key privately. Any earlier key is invalid.")
+            try:
+                st.code(recovery_key(S.account))
+            except ERRORS:
+                st.error("Cannot generate a key right now.")
 
 
 with st.sidebar:
@@ -211,6 +246,10 @@ with st.sidebar:
             ["Programming", "Free courses", "Web archive"],
             key="snapshot",
         )
+        try:
+            S.db.put("snapshot", sample)
+        except ERRORS:
+            st.error("Catalog preference could not be saved.")
         d = select(S.catalog, sample)
         if sample == "Free courses":
             st.caption(
@@ -315,4 +354,7 @@ if sidebar_chat or floating_chat:
 if d.empty and page.title not in ["Home", "Career advisor", "Skill assessment"]:
     st.info("No matches. Open Catalog settings to clear a filter or your search.")
     st.stop()
-page.run()
+try:
+    page.run()
+except ERRORS:
+    st.error("Could not access storage. Retry before closing this tab.")

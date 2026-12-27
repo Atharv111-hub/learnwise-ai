@@ -17,13 +17,23 @@ python -m streamlit run app.py
 
 Windows PowerShell users can activate with `.venv\Scripts\Activate.ps1`. Visit http://localhost:8501 and stop with Ctrl+C. All data and fitted artifacts are included. Load only trusted Joblib files. If versions change, rebuild before launching.
 
+## Start here
+
+Choose **Sign up** or **Get Started**. Usernames accept 3–30 letters, digits or underscores. Use a unique 10–128 character password. Under **My profile**, generate a recovery key and store it privately. Each replacement cancels the previous key. Use **Log in → Reset password with a recovery key** to change a forgotten password. This does not send email. Logout clears session history. Use Streamlit Settings → Theme to change themes.
+
+- **Career advisor** has seven manually curated, ordered starter paths in `src/career.py`. Coverage counts matched skills divided by all required skills. Allow 12 hours per gap and 10 for a portfolio exercise. The estimate is illustrative. Check course durations separately.
+- **Resume review** matches an explicit keyword and alias list against selectable text in a PDF up to 3 MB and five pages. It does not perform OCR or verify expertise. Review the suggestions before saving. Uploaded bytes remain in Streamlit session memory until cleared. No resume files or extracted text are saved to the database or sent to an LLM.
+- **Skill assessment** has four questions per topic. A score of 0–1 suggests beginner courses, 2–3 intermediate and 4 advanced. Results guide practice and do not confer credentials.
+- **Ask LearnWise** uses local retrieval with topic follow-ups. Try “SQL”, then “free ones”, or “मुफ्त पाइथन कोर्स”. Hindi support uses a limited dictionary. Ten recent turns stay in the session.
+- **Home** displays tracked plans, confirmed preferences, latest scores, saved courses, streaks and achievements. New plan-week checks, first quiz per topic and first perfect result earn 10 XP each. Rechecking the same week earns nothing. Three active dates in a Monday-based week completes the challenge. A finished course means every tracked week has been checked. Dates follow the server clock.
+
 ## Demonstrate the workflow
 
 1. Home offers two starting points, Find a course and Build a roadmap. The four featured Harvard CS50 courses open on the official site. View all opens Free courses. Use Catalog overview for summary charts or Search the catalog for listings.
 2. Open Find courses. Try Python, Beginner and a maximum price of 0. Require a certificate if you need one. Use More preferences for career goals, study hours and optional restrictions. Choose Find courses to refresh your matches. Compare results and match scores opens the table and radar chart.
 3. Use Save favorite to add courses to Saved courses. My roadmap uses preferences for the selected catalog. Set the weeks and study hours. For Harvard CS50, expand Include Harvard CS50 courses to enter your own estimate of total lesson hours. Choose Track this resolution to synchronize checkmarks with Progress.
 4. More tools opens course comparison, analytics, trending skills, simulated learner groups, and project sources. Catalog settings changes the sample and filters for Home, Course analytics and Trending skills. Export catalog offers CSV and PDF files. The hero and course illustrations use the tracked images in static/ from the public GitHub repository so they also load on Streamlit Community Cloud.
-5. Choose 4, 12, 26 or 52 full weeks. The shorter challenges leave two or six buffer days. The planner spends at most 60% of each week on recorded lessons. Practice fills the remaining time. Monthly reviews use evenly spaced weeks. One course keeps the total cost within the entered limit. Separate exam fees are excluded. Check weeks and download progress before closing the session. SQLite is session-local and in memory. Refreshing or disconnecting may erase favorites and progress.
+5. Choose 4, 12, 26 or 52 full weeks. The shorter challenges leave two or six buffer days. The planner spends at most 60% of each week on recorded lessons. Practice fills the remaining time. Monthly reviews use evenly spaced weeks. One course keeps the total cost within the entered limit. Separate exam fees are excluded. Check weeks and download progress before closing the session. Tracked plans, marks and favorites are saved per account. Local files may disappear on a cloud restart.
 
 ## Architecture and reproducibility
 
@@ -77,7 +87,7 @@ Open notebooks in VS Code with the Jupyter extension and the same Python environ
 
 ## Streamlit Community Cloud
 
-The live app is deployed at [LearnWise AI](https://atharv111-hub-learnwise-ai-app-qqycsd.streamlit.app/). To create another deployment, use [Community Cloud](https://share.streamlit.io/), select this repository and branch, enter app.py, and choose Python 3.12. The app needs no API keys. For persistent multi-user tracking add authenticated storage and a consent and retention policy.
+The live app is deployed at [LearnWise AI](https://atharv111-hub-learnwise-ai-app-qqycsd.streamlit.app/). To create another deployment, use [Community Cloud](https://share.streamlit.io/), select this repository and branch, enter app.py, and choose Python 3.12. The default local mode needs no API keys. Configure PostgreSQL before accepting real signups and publish your data retention and consent policy.
 
 ## Session and test notes
 
@@ -88,3 +98,44 @@ Use My profile for an optional display name. Saved courses collects favorites fr
 The Free Courses page lists eight Harvard CS50 courses and 133 Udemy web courses from the historical archive. For current free certificate options, select Harvard CS50. Select Free courses under Catalog settings for a combined view, or set the recommendation budget to 0. If you require a certificate, leave maximum course hours blank for CS50. Enter your own estimate of total lesson hours on My roadmap. Certificate requirements are separate from lesson completion.
 
 src/free_courses.py adds data/raw/cs50.csv at runtime using the fitted vocabulary. The Programming view has 4,237 rows including these eight. The original processed CSV, evaluation and notebooks preserve the source snapshot. Run python -m tests.free for integration checks.
+
+## Deployment settings
+
+Choose Python 3.12 and deploy the repository root with entry point `app.py`. Set secrets in Streamlit Community Cloud under the app's Settings → Secrets or locally in the ignored `.streamlit/secrets.toml`. Configure only the sections you intend to use. Never commit credentials.
+
+### PostgreSQL
+
+Without a URL, SQLite lives under `~/.learnwise` or `LEARNWISE_STORE`. Keep this directory outside the repository. Cloud disks are temporary. To enable durable storage, provision a PostgreSQL database and create a private schema owned by a dedicated app role. With the app role selected, run the following once.
+
+```sql
+CREATE SCHEMA IF NOT EXISTS learnwise_private;
+REVOKE ALL ON SCHEMA learnwise_private FROM PUBLIC;
+```
+
+Keep that schema outside any public API. The app creates its own tables in the schema. Use TLS on remote connections and the provider's recommended certificate settings. Add this top-level secret above any TOML sections, substituting real values privately.
+
+```toml
+LEARNWISE_DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+```
+
+Restart the app and test signup, a saved course and sign-in from a new session. A configured database failure does not switch to SQLite. Switching storage does not migrate old accounts or files. Back up local data before switching. Stored data includes password hashes, recovery key hashes, preferences, plans, saved course IDs, activity and latest quiz results. Concurrent tabs can have stale state. Reopen the session to fetch the latest records.
+
+### Optional providers
+
+For opt-in study tips set the top-level `OPENAI_API_KEY` secret. This can incur charges. Only when the learner enables the checkbox does the app send the question and matching titles to the OpenAI chat completions endpoint. Local results remain available if generation fails.
+
+For Google sign-in, register an OAuth web client with the exact app callback URL. Use a random private cookie secret and the following sections. Google and password identities are separate. Google manages its own password recovery.
+
+```toml
+[auth]
+redirect_uri = "https://YOUR-APP.streamlit.app/oauth2callback"
+cookie_secret = "REPLACE_WITH_A_RANDOM_SECRET"
+[auth.google]
+client_id = "YOUR_CLIENT_ID"
+client_secret = "YOUR_CLIENT_SECRET"
+server_metadata_url = "https://accounts.google.com/.well-known/openid-configuration"
+```
+
+### Release checks
+
+Run `python -m unittest discover tests`, `python -m tests.ui`, `python -m tests.free` and `python -m tests.flows`. Set `LW_TEST_POSTGRES` only to a disposable test database with the schema above. The integration test writes sample records. Verify the configured Google callback and optional study tips in staging before public use. For an internet-facing deployment, also add service-level abuse limits and monitor resource usage for uploaded documents.

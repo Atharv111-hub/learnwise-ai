@@ -222,3 +222,20 @@ h1,h2,h3{letter-spacing:-.035em}
 [data-testid=stProgress] [role=progressbar]>div{transition:width .3s ease}
 }
 @container(max-width:540px){.lwNav{font-size:13px;gap:10px}.lwCounts{padding:10px 4px;gap:4px}.lwCounts>div{font-size:11px}}
+
+.st-key-introHeader [data-testid=stColumn]:nth-child(2){flex:0 0 90px!important;min-width:0!important}
+.st-key-introHeader button{padding:6px!important}
+.lwLoading{padding:30px;background:var(--wash);border-radius:18px;box-shadow:0 84px var(--wash),0 168px var(--wash)}
+@media(prefers-reduced-motion:no-preference){
+.st-key-introHeader .mark{animation:lwFloat 2s ease-in-out 2}
+@keyframes lwFloat{50%{transform:translateY(-4px) rotate(-5deg)}}
+}
+@container(max-width:540px){
+ .st-key-introHeader [data-testid=stHorizontalBlock]{gap:5px}
+ .st-key-introHeader [data-testid=stColumn]:nth-child(n+2){flex-basis:63px!important}
+ .st-key-introHeader button p,.st-key-introHero button p{font-size:13px}
+ .st-key-introHeader .brand{font-size:16px}
+ .st-key-introHeader .mark{width:32px;height:32px;margin-right:2px}
+ .st-key-introHeader .mark:before{bottom:4px}
+ .st-key-introHeader .mark:after{top:1px}
+}
