@@ -1,8 +1,9 @@
+from tests.signed import signed_app
 from streamlit.testing.v1 import AppTest
 from pathlib import Path
 
 for page in ["app.py"] + sorted(map(str, Path("pages").glob("*.py"))):
-    a = AppTest.from_file("app.py", default_timeout=40).run()
+    a = signed_app()
     if page != "app.py":
         a.switch_page(page).run()
     print(page, [t.value for t in a.title], len(a.exception), flush=True)

@@ -96,7 +96,7 @@ tools = [
 page = st.navigation(discover + learn + tools, position="hidden")
 
 
-if page.title in ["Find courses", "My roadmap", "Learner groups"]:
+if page.title in ["Find courses", "My roadmap", "Learner groups"] or (page.title == "Home" and any(k.startswith("profile_") for k in S)):
     try:
         S.model = matching_model()
     except (OSError, ValueError, ImportError):

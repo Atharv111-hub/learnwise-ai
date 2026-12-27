@@ -17,7 +17,7 @@ FEATURED = [
 
 def welcome():
     with st.container(key="welcome"):
-        name = st.session_state.get("learner", "").strip()
+        name = st.session_state.get("learner", "").strip() or st.session_state.username
         greeting = (
             f"Welcome, {escape(name)}"
             if name
@@ -187,6 +187,27 @@ def stats(d):
 
 def home():
     welcome()
+    s = st.session_state
+    prefs = s.get("profile_" + s.snapshot, {})
+    st.subheader("Your learning")
+    if prefs:
+        st.text(
+            (prefs.get("goal") or prefs["interest"])
+            + f" · {prefs['weekly']} hours per week"
+        )
+        from src.profile import matches
+
+        if "model" in s and not s.view.empty:
+            with st.expander("Recommended for you"):
+                results = matches(s.view, s.model, prefs)
+                if results.empty:
+                    st.info("Adjust your preferences in Find courses.")
+                for row in results.head(3).itertuples():
+                    st.link_button(row.title, row.url)
+    else:
+        st.caption(
+            "Set your goals in Find courses to personalize these recommendations."
+        )
     continue_plan()
     featured()
     d = st.session_state.view
