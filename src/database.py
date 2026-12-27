@@ -1,9 +1,11 @@
 import sqlite3
 
 
-def connect():
-    db = sqlite3.connect(":memory:", check_same_thread=False)
-    db.execute("create table marks(kind text,item text,primary key(kind,item))")
+def connect(path=":memory:"):
+    db = sqlite3.connect(path, check_same_thread=False)
+    db.execute(
+        "create table if not exists marks(kind text,item text,primary key(kind,item))"
+    )
     return db
 
 
