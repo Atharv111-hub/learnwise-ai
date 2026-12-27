@@ -72,6 +72,10 @@ def profile(planner=False):
                     help="A limit excludes courses with unknown hours. Leave blank for CS50 recommendations.",
                 )
             with r:
+                fee = choice("Access", ["Any", "Free", "Paid"], "fee")
+                stars = st.slider(
+                    "Minimum rating", 0.0, 5.0, float(p.get("stars", 0)), 0.5
+                )
                 platform = choice(
                     "Preferred platform",
                     ["Any"] + sorted(d.source.unique()),
@@ -105,6 +109,8 @@ def profile(planner=False):
         duration=duration,
         cert=cert,
         horizon=horizon,
+        fee=fee,
+        stars=stars,
     )
     S["profile_" + S.snapshot] = S.profile
     weeks = plans[horizon]
@@ -132,6 +138,7 @@ def profile(planner=False):
         d = d[d.price.notna() & d.difficulty.isin([level, "All"])]
     elif not duration:
         d = d[d.hours.isna() | (d.hours <= cap)]
+    d = filters(d, S.profile)
     a = rank(
         d,
         S.model,
@@ -225,6 +232,19 @@ def profile(planner=False):
                 label="Open Resolution Tracker",
                 icon=":material/event_available:",
             )
+        from datetime import date, timedelta
+
+        finish = date.today() + timedelta(weeks=weeks)
+        st.caption(f"Starting today · estimated finish {finish:%d %b %Y}")
+        st.html(
+            '<div class="lwTags">'
+            + "".join(
+                f"<span>Week {r.week} · {r.objective.split(' · ')[0]}</span>"
+                for r in b.itertuples()
+                if r.milestone
+            )
+            + "</div>"
+        )
         bar = st.empty()
         for r in b.itertuples():
             if r.milestone:
@@ -365,3 +385,33 @@ def profile(planner=False):
                 on_click=update,
                 args=(S.db, "favorites", r.id, r.id not in fav),
             )
+
+
+def filters(d, p):
+    if p.get("fee", "Any") != "Any":
+        d = d[d.fee == p["fee"]]
+    if p.get("stars"):
+        d = d[d.rating >= p["stars"]]
+    return d
+
+
+def matches(d, model, p):
+    d = filters(d, p)
+    cap = p["weekly"] * plans[p["horizon"]]
+    if not p["duration"]:
+        d = d[d.hours.isna() | (d.hours <= cap)]
+    return rank(
+        d,
+        model,
+        "" if p["interest"] == "Any" else p["interest"],
+        p["goal"],
+        p["level"],
+        p["known"],
+        p["education"],
+        p["platform"],
+        p["budget"],
+        min(cap, p["duration"]) if p["duration"] else None,
+        p["cert"],
+        p["language"],
+        p["format"],
+    )

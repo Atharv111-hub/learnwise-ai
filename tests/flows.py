@@ -1,5 +1,6 @@
+from tests.signed import signed_app
 from streamlit.testing.v1 import AppTest
-a=AppTest.from_file("app.py",default_timeout=90).run()
+a=signed_app()
 def go(path):
     a.switch_page("pages/"+path+".py").run()
     assert not a.exception

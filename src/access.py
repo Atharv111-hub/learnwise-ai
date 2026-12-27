@@ -80,36 +80,55 @@ def gate():
         except (OSError, KeyError):
             cover = ""
         if cover:
-            st.html("<style>.st-key-introHero{--summit:url(data:image/webp;base64," + cover + ")}</style>")
+            st.html(
+                "<style>.st-key-introHero{--summit:url(data:image/webp;base64,"
+                + cover
+                + ")}</style>"
+            )
+        from src.landing import navigation, tour
+
+        st.html('<span id="top"></span>')
         with st.container(key="introHeader"):
             a, b = st.columns([5, 1], vertical_alignment="center")
             with a:
                 brand()
             if b.button("Log in", key="header_login", use_container_width=True):
                 st.switch_page(login)
+        navigation()
         with st.container(key="introHero"):
             st.html(
                 """<div class="overline">✦　YOUR LEARNING PLAN</div>
-                <h1 class="question">Find your course.<br><span>Plan your week.</span></h1>
-                <p class="intro">Tell us what you want to learn and how much time you have. Get course matches and a weekly plan that fits.</p>"""
+                <h1 class="question">Learn Smarter.<br><span>Grow Faster.</span></h1>
+                <p class="intro">Discover the right courses, identify missing skills and build a personalized learning roadmap powered by AI.</p>"""
             )
             a, b = st.columns(2)
-            if a.button("Sign up", icon=":material/arrow_forward:", type="primary", use_container_width=True):
+            if a.button(
+                "Sign up",
+                icon=":material/arrow_forward:",
+                type="primary",
+                use_container_width=True,
+            ):
                 st.switch_page(register)
             if b.button("How it works", use_container_width=True):
                 explain()
 
         st.html("""
-        <div class="lwSteps">
+        <h2 id="steps">How it works</h2><div class="lwSteps">
           <div><b>01</b><strong>Find a match</strong><p>Filter by skill level, budget and topic.</p></div>
           <div><b>02</b><strong>Build a roadmap</strong><p>Turn your available hours into weekly tasks.</p></div>
           <div><b>03</b><strong>Track progress</strong><p>Check off tasks as you finish them.</p></div>
         </div>""")
 
+        tour(register)
+
     @st.dialog("How it works")
     def explain():
-        st.write("For example, if you have three hours a week to learn Python, start with a free beginner course in **Find courses**.")
-        st.write("Open **My roadmap**, enter your weekly hours and choose a time frame. Use **Progress** to mark completed tasks.")
+        st.write(
+            "For example, if you have three hours a week to learn Python, start with a free beginner course in **Find courses**."
+        )
+        st.write(
+            "Open **My roadmap**, enter your weekly hours and choose a time frame. Use **Progress** to mark completed tasks."
+        )
         if st.button("Create an account", type="primary"):
             st.switch_page(register)
 
@@ -119,7 +138,7 @@ def gate():
             if st.button("← Back to home"):
                 st.switch_page(start)
             title = "Create account" if create else "Log in"
-            with st.form("signup" if create else "signin", clear_on_submit=True):
+            with st.container(border=True):
                 st.title("Join LearnWise" if create else "Welcome back")
                 st.caption(
                     "Demo accounts and saved courses may reset when Streamlit restarts."
@@ -142,9 +161,23 @@ def gate():
                     st.caption(
                         "Use a unique demo password. Account recovery is unavailable."
                     )
-                submit = st.form_submit_button(
-                    title, type="primary", use_container_width=True
-                )
+                if create and password:
+                    points = sum(
+                        [
+                            len(password) >= 10,
+                            len(password) >= 14,
+                            len(password) >= 18,
+                            len(set(password)) >= 10,
+                        ]
+                    )
+                    st.progress(
+                        points / 4,
+                        text="Password strength estimate · "
+                        + (
+                            "Long" if points == 4 else "Fair" if points >= 2 else "Weak"
+                        ),
+                    )
+                submit = st.button(title, type="primary", use_container_width=True)
                 if submit:
                     if create and password != confirm:
                         st.error("Passwords do not match.")
@@ -162,7 +195,9 @@ def gate():
                             st.session_state.account = uid
                             st.session_state.username = name.strip().lower()
                             st.switch_page(start)
-            alternate = "Already registered? Log in" if create else "New here? Create account"
+            alternate = (
+                "Already registered? Log in" if create else "New here? Create account"
+            )
             if st.button(alternate, use_container_width=True):
                 st.switch_page(login if create else register)
 
