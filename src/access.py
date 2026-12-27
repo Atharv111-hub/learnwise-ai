@@ -5,7 +5,25 @@ from src.storage import accounts, remote, secret, ERRORS
 from pathlib import Path
 import streamlit as st
 
-ROOT = Path(os.getenv("LEARNWISE_STORE", Path.home() / ".learnwise"))
+def account_root():
+    configured = os.getenv("LEARNWISE_STORE")
+    if configured:
+        return Path(configured)
+    home = Path.home() / ".learnwise"
+    local = Path(__file__).resolve().parents[1] / ".learnwise"
+    # Keep existing stores in place. Never shadow a configured database.
+    if remote() or home.exists():
+        return home
+    if local.exists():
+        return local
+    try:
+        home.mkdir(mode=0o700, exist_ok=True)
+    except OSError:
+        return local
+    return home
+
+
+ROOT = account_root()
 
 
 def authenticate(name, password, signup):
