@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from src.access import ROOT, gate, logout
 from src.database import connect, marked
 from src.free_courses import extend_catalog, extend_model, select
 from src.home import home
@@ -51,6 +52,9 @@ def exports(d, sample):
 
 
 S = st.session_state
+if "account" not in S:
+    gate()
+
 try:
     S.catalog = load()
 except (OSError, ValueError, ImportError):
@@ -59,7 +63,7 @@ except (OSError, ValueError, ImportError):
     )
     st.stop()
 if "db" not in S:
-    S.db = connect()
+    S.db = connect(ROOT / (S.account + ".db"))
 S.setdefault("tracked", {})
 
 
@@ -147,6 +151,8 @@ with st.sidebar:
     st.html(
         '<div class="brand"><span class="mark" aria-hidden="true"></span>LearnWise <em>AI</em></div>'
     )
+    st.caption("Signed in as " + S.username)
+    st.button("Log out", icon=":material/logout:", on_click=logout)
     with st.container(key="menu"):
         st.html('<div class="section-name">Explore</div>')
         for item in discover:
