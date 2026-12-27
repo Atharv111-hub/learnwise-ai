@@ -64,26 +64,23 @@ def gate():
         a, b = st.columns([4, 1], vertical_alignment="center")
         with a:
             brand()
-        b.page_link(login, label="Log in", icon=":material/login:")
+        if b.button("Log in", key="header_login", use_container_width=True):
+            st.switch_page(login)
         with st.container(key="welcome"):
             st.html(
                 '<div class="overline">✦　YOUR LEARNING PLAN</div><h1 class="question">Find a course.<br><span>Make time for it.</span></h1><p class="intro">Choose a skill and tell us how many hours you have. Get a weekly plan with time to practice.</p>'
             )
             a, b = st.columns(2)
-            a.page_link(
-                register,
-                label="Sign up",
-                icon=":material/arrow_forward:",
-                use_container_width=True,
-            )
-            b.page_link(
-                login, label="Log in", icon=":material/login:", use_container_width=True
-            )
+            if a.button("Sign up", type="primary", use_container_width=True):
+                st.switch_page(register)
+            if b.button("Log in", key="hero_login", use_container_width=True):
+                st.switch_page(login)
 
     def form(create=False):
         brand()
         with st.container(key="account"):
-            st.page_link(start, label="Back to home", icon=":material/arrow_back:")
+            if st.button("← Back to home"):
+                st.switch_page(start)
             title = "Create account" if create else "Log in"
             with st.form("signup" if create else "signin", clear_on_submit=True):
                 st.title("Join LearnWise" if create else "Welcome back")
@@ -128,14 +125,9 @@ def gate():
                             st.session_state.account = uid
                             st.session_state.username = name.strip().lower()
                             st.switch_page(start)
-            st.page_link(
-                login if create else register,
-                label=(
-                    "Already registered? Log in"
-                    if create
-                    else "New here? Create account"
-                ),
-            )
+            alternate = "Already registered? Log in" if create else "New here? Create account"
+            if st.button(alternate, use_container_width=True):
+                st.switch_page(login if create else register)
 
     def signup():
         form(True)
