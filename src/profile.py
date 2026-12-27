@@ -1,7 +1,7 @@
 from src.visualization import *
 from src.preprocessing import rules
 from src.recommendation import rank
-from src.database import marked, update
+from src.database import marked, update, save_plans
 from src.roadmap import schedule, plans
 import hashlib
 
@@ -113,6 +113,7 @@ def profile(planner=False):
         stars=stars,
     )
     S["profile_" + S.snapshot] = S.profile
+    S.db.put("profile_" + S.snapshot, S.profile)
     weeks = plans[horizon]
     cap = weekly * weeks * 0.6 if planner else weekly * weeks
     if planner and d.source.eq("Harvard CS50").any():
@@ -182,10 +183,13 @@ def profile(planner=False):
         return
     if planner:
         st.subheader("Your study plan")
+        duplicates = set(a.loc[a.title.duplicated(keep=False), "title"])
+        labels = {row.id: (f"{row.title} · {row.id}" if row.title in duplicates else row.title)
+                  for row in a.itertuples()}
         k = st.selectbox(
             "Course",
             list(a.id),
-            format_func=lambda k: a.loc[a.id == k, "title"].iloc[0],
+            format_func=labels.get,
         )
         row = a[a.id == k].iloc[0]
         b = schedule(
@@ -226,6 +230,7 @@ def profile(planner=False):
                 f"{len(S.tracked)+1}. {row.title} · {horizon} · {weekly} h/week",
                 b.copy(),
             )
+            save_plans(S)
         if key in S.tracked:
             st.page_link(
                 "pages/7_Resolution_Tracker.py",

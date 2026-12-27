@@ -45,7 +45,10 @@ def continue_plan():
     s = st.session_state
     if not s.tracked:
         return
-    key = next(reversed(s.tracked))
+    key = next(
+        (k for k in reversed(s.tracked) if len(marked(s.db, k)) < len(s.tracked[k][1])),
+        next(reversed(s.tracked)),
+    )
     name, plan = s.tracked[key]
     done = len(marked(s.db, key))
     with st.container(key="resume", border=True):
@@ -190,7 +193,19 @@ def home():
     s = st.session_state
     prefs = s.get("profile_" + s.snapshot, {})
     st.subheader("Your learning")
-    if prefs:
+    achievements(s)
+    if not prefs and s.get("career_role"):
+        from src.career import ROLES, suggest
+
+        requirements = ROLES[s.career_role][0].split("|")
+        with st.expander("Recommended for your goal"):
+            suggest(
+                next(
+                    (t for t in requirements if t not in s.get("confirmed", [])),
+                    requirements[-1],
+                )
+            )
+    elif prefs:
         st.text(
             (prefs.get("goal") or prefs["interest"])
             + f" · {prefs['weekly']} hours per week"
@@ -247,3 +262,55 @@ def directory(d):
         hide_index=True,
         use_container_width=True,
     )
+
+
+def achievements(s):
+    from src.database import stats
+
+    days, active, xp = stats(s.db)
+    saved = marked(s.db, "favorites")
+    completed = {
+        frame.url.iloc[0]
+        for plan_id, (label, frame) in s.tracked.items()
+        if all(str(i) in marked(s.db, plan_id) for i in frame.week)
+    }
+    cols = st.columns(4)
+    for col, label, value in zip(
+        cols,
+        ["Saved courses", "Courses finished", "Day streak", "XP"],
+        [len(saved), len(completed), days, xp],
+    ):
+        col.metric(label, str(value), border=True)
+    st.progress(
+        min(1.0, active / 3),
+        text=f"Weekly challenge · study on 3 different days · {active} active this week",
+    )
+    badges = []
+    if xp:
+        badges.append("First step")
+    if active >= 3:
+        badges.append("Consistent learner")
+    if completed:
+        badges.append("Course finisher")
+    if any(k.startswith("master.") for k in marked(s.db, "earned")):
+        badges.append("Perfect quiz")
+    st.caption(
+        "Badges · "
+        + (
+            "  /  ".join(badges)
+            or "Complete a study week or quiz to earn your first badge."
+        )
+    )
+    with st.expander("Skills and activity"):
+        st.caption(
+            "Earn 10 XP per new plan week, first quiz per topic and first perfect score. Activity days use the server date. Finished courses count fully checked tracked plans, not provider certifications."
+        )
+        if s.get("career_role"):
+            st.text("Target · " + s.career_role)
+        for topic, n in s.get("scores", {}).items():
+            st.progress(n / 4, text=f"{topic} · {n}/4 correct")
+        if not s.get("scores"):
+            st.caption("Take a skill assessment to see your results here.")
+        if saved:
+            for r in s.catalog[s.catalog.id.isin(saved)].head(3).itertuples():
+                st.link_button(r.title, r.url)

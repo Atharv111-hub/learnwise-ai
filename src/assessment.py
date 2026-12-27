@@ -154,6 +154,12 @@ def quiz():
                 a == opts.split("|")[idx] for a, (_, opts, idx, _) in zip(answers, bank)
             ]
             scores[topic] = sum(checks)
+            from src.database import award
+
+            s.db.put("scores", scores)
+            award(s.db, "quiz." + topic)
+            if all(checks):
+                award(s.db, "master." + topic)
             for ok, (q, opts, idx, why) in zip(checks, bank):
                 (st.success if ok else st.info)(
                     q + "  " + opts.split("|")[idx] + " — " + why

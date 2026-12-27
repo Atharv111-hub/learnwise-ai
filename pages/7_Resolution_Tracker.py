@@ -1,9 +1,9 @@
 import streamlit as st
-from src.database import marked, update
+from src.database import marked, update, save_plans
 
 s = st.session_state
 st.title("Progress")
-st.caption("Check off a week here or in My roadmap. Progress lasts for this session.")
+st.caption("Check off a week here or in My roadmap. Progress is saved to your account.")
 if not s.tracked:
     st.info("Build a roadmap and click Track this resolution to begin.")
     st.page_link(
@@ -52,4 +52,5 @@ st.download_button(
 )
 if st.button("Stop tracking this plan"):
     del s.tracked[p]
+    save_plans(s)
     st.rerun()

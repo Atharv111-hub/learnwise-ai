@@ -60,6 +60,10 @@ def tour(register):
     <div><b>✦</b><strong>Ask LearnWise</strong><p>Try “Free Python for beginners” and open a course directly.</p></div>
     <div><b>⇄</b><strong>Compare courses</strong><p>See the time, level and price of up to four choices side by side.</p></div>
     <div><b>↗</b><strong>Keep your plan</strong><p>Download weekly assignments and milestones as a PDF.</p></div></div>
+    <div class="lwSteps">
+    <div><b>◎</b><strong>Career advisor</strong><p>See which skills to learn next for seven technical roles.</p></div>
+    <div><b>✓</b><strong>Skill assessment</strong><p>Check your understanding and get course suggestions.</p></div>
+    <div><b>▤</b><strong>Resume review</strong><p>Compare skills found in a PDF with your target role.</p></div></div>
     <h2 id="about">About LearnWise</h2><p>We match your interests to course descriptions from historical catalogs and Harvard CS50. Check current fees and availability with the provider.</p>
     <h2 id="faq">Frequently asked questions</h2>""")
     for q, a in [

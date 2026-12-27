@@ -1,11 +1,29 @@
-"""Local accounts for the LearnWise demo. No default passwords."""
+"""Password and optional Google accounts. No default credentials."""
 
-import hashlib, hmac, os, re, secrets, sqlite3, time
-from contextlib import closing
+import hashlib, hmac, os, re, secrets, time
+from src.storage import accounts, remote, secret, ERRORS
 from pathlib import Path
 import streamlit as st
 
-ROOT = Path(os.getenv("LEARNWISE_STORE", Path.home() / ".learnwise"))
+def account_root():
+    configured = os.getenv("LEARNWISE_STORE")
+    if configured:
+        return Path(configured)
+    home = Path.home() / ".learnwise"
+    local = Path(__file__).resolve().parents[1] / ".learnwise"
+    # Keep existing stores in place. Never shadow a configured database.
+    if remote() or home.exists():
+        return home
+    if local.exists():
+        return local
+    try:
+        home.mkdir(mode=0o700, exist_ok=True)
+    except OSError:
+        return local
+    return home
+
+
+ROOT = account_root()
 
 
 def authenticate(name, password, signup):
@@ -14,13 +32,10 @@ def authenticate(name, password, signup):
         return None, "Use 3–30 letters, numbers or underscores for your username."
     if not 10 <= len(password) <= 128:
         return None, "Use a password with 10–128 characters."
-    ROOT.mkdir(mode=0o700, exist_ok=True)
-    with closing(sqlite3.connect(ROOT / "accounts.db")) as db, db:
-        db.execute(
-            "CREATE TABLE IF NOT EXISTS accounts(name TEXT PRIMARY KEY, uid TEXT UNIQUE, salt BLOB, digest BLOB, failures INTEGER DEFAULT 0, until REAL DEFAULT 0)"
-        )
-        db.execute("BEGIN IMMEDIATE")
-        row = db.execute(
+    with accounts(ROOT) as execute:
+        if remote():
+            execute("select pg_advisory_xact_lock(hashtext(?))", (name,))
+        row = execute(
             "SELECT uid,salt,digest,failures,until FROM accounts WHERE name=?", (name,)
         ).fetchone()
         if row and row[4] > time.time():
@@ -31,27 +46,83 @@ def authenticate(name, password, signup):
             if row:
                 return None, "Username taken. Choose another or log in."
             uid = secrets.token_hex(16)
-            db.execute(
+            execute(
                 "INSERT INTO accounts(name,uid,salt,digest) VALUES(?,?,?,?)",
                 (name, uid, salt, digest),
             )
             return uid, None
         if row and hmac.compare_digest(row[2], digest):
-            db.execute("UPDATE accounts SET failures=0,until=0 WHERE name=?", (name,))
+            execute("UPDATE accounts SET failures=0,until=0 WHERE name=?", (name,))
             return row[0], None
         if row:
             fails = row[3] + 1
-            db.execute(
+            execute(
                 "UPDATE accounts SET failures=?,until=? WHERE name=?",
                 (fails % 5, time.time() + 60 if fails >= 5 else 0, name),
             )
         return None, "Incorrect username or password."
 
 
+def recovery_key(uid):
+    code = secrets.token_urlsafe(24)
+    with accounts(ROOT) as execute:
+        execute(
+            "insert into lw_recovery(uid,token) values(?,?) on conflict(uid) do update set token=excluded.token",
+            (uid, hashlib.sha256(code.encode()).hexdigest()),
+        )
+    return code
+
+
+def reset(name, code, password):
+    if not 10 <= len(password) <= 128:
+        return False
+    with accounts(ROOT) as execute:
+        row = execute(
+            "select uid from accounts where name=?", (name.strip().lower(),)
+        ).fetchone()
+        if not row:
+            return False
+        deleted = execute(
+            "delete from lw_recovery where uid=? and token=?",
+            (row[0], hashlib.sha256(code.strip().encode()).hexdigest()),
+        )
+        if deleted.rowcount != 1:
+            return False
+        salt = secrets.token_bytes(16)
+        digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000)
+        execute(
+            "update accounts set digest=?,salt=?,failures=0,until=0 where uid=?",
+            (digest, salt, row[0]),
+        )
+        return True
+
+
+def google_enabled():
+    auth = secret("auth") or {}
+    return bool(auth.get("google", {}).get("client_id"))
+
+
+def google_session():
+    if (
+        google_enabled()
+        and st.user.is_logged_in
+        and st.user.get("iss") in ("https://accounts.google.com", "accounts.google.com")
+        and st.user.get("sub")
+    ):
+        st.session_state.account = (
+            "google_" + hashlib.sha256(st.user.sub.encode()).hexdigest()
+        )
+        st.session_state.username = st.user.get("name", "Google learner")
+        st.session_state.google = True
+
+
 def logout():
     if "db" in st.session_state:
         st.session_state.db.close()
+    google = st.session_state.get("google")
     st.session_state.clear()
+    if google:
+        st.logout()
 
 
 @st.cache_data(show_spinner=False)
@@ -89,11 +160,15 @@ def gate():
 
         st.html('<span id="top"></span>')
         with st.container(key="introHeader"):
-            a, b = st.columns([5, 1], vertical_alignment="center")
+            a, b, c = st.columns([6, 1, 1], vertical_alignment="center")
             with a:
                 brand()
             if b.button("Log in", key="header_login", use_container_width=True):
                 st.switch_page(login)
+            if c.button(
+                "Sign up", key="header_signup", type="primary", use_container_width=True
+            ):
+                st.switch_page(register)
         navigation()
         with st.container(key="introHero"):
             st.html(
@@ -103,13 +178,12 @@ def gate():
             )
             a, b = st.columns(2)
             if a.button(
-                "Sign up",
-                icon=":material/arrow_forward:",
+                "Get Started",
                 type="primary",
                 use_container_width=True,
             ):
                 st.switch_page(register)
-            if b.button("How it works", use_container_width=True):
+            if b.button("Explore Features", use_container_width=True):
                 explain()
 
         st.html("""
@@ -121,8 +195,17 @@ def gate():
 
         tour(register)
 
-    @st.dialog("How it works")
+    @st.dialog("Explore LearnWise")
     def explain():
+        st.write(
+            "**Career advisor** · Choose a role and review skills from your resume."
+        )
+        st.write(
+            "**Skill assessment** · Try a four-question quiz and get course suggestions."
+        )
+        st.write(
+            "**Ask LearnWise** · Search in Hindi or English and refine the results."
+        )
         st.write(
             "For example, if you have three hours a week to learn Python, start with a free beginner course in **Find courses**."
         )
@@ -141,7 +224,11 @@ def gate():
             with st.container(border=True):
                 st.title("Join LearnWise" if create else "Welcome back")
                 st.caption(
-                    "Demo accounts and saved courses may reset when Streamlit restarts."
+                    (
+                        "Persistent account storage enabled."
+                        if remote()
+                        else "Local accounts and progress may reset on a cloud restart."
+                    )
                     if create
                     else "Log in to open your dashboard."
                 )
@@ -159,7 +246,7 @@ def gate():
                         "Confirm password", type="password", max_chars=128
                     )
                     st.caption(
-                        "Use a unique demo password. Account recovery is unavailable."
+                        "Use a unique password. Generate a recovery key in My profile."
                     )
                 if create and password:
                     points = sum(
@@ -184,7 +271,7 @@ def gate():
                     else:
                         try:
                             uid, error = authenticate(name, password, create)
-                        except (OSError, sqlite3.Error):
+                        except ERRORS:
                             uid, error = (
                                 None,
                                 "Account storage unavailable. Please try again.",
@@ -195,6 +282,30 @@ def gate():
                             st.session_state.account = uid
                             st.session_state.username = name.strip().lower()
                             st.switch_page(start)
+            if google_enabled() and st.button("Continue with Google"):
+                st.login("google")
+            if not create:
+                with st.expander("Reset password with a recovery key"):
+                    with st.form("reset", clear_on_submit=True):
+                        user = st.text_input("Account username", max_chars=30)
+                        token = st.text_input(
+                            "One-time recovery key", type="password", max_chars=80
+                        )
+                        new = st.text_input(
+                            "New password", type="password", max_chars=128
+                        )
+                        if st.form_submit_button("Reset password"):
+                            try:
+                                if reset(user, token, new):
+                                    st.success(
+                                        "Password updated. Log in and generate a new key."
+                                    )
+                                else:
+                                    st.warning(
+                                        "Check the username, key and password length (10–128)."
+                                    )
+                            except ERRORS:
+                                st.error("Account storage unavailable.")
             alternate = (
                 "Already registered? Log in" if create else "New here? Create account"
             )

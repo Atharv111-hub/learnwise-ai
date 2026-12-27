@@ -8,7 +8,7 @@ if a.empty:
     st.info("Save courses from Find courses or Compare courses to see them here.")
     st.page_link("pages/4_Recommendations.py", label="Find My Course")
     st.stop()
-st.caption(f"{len(a)} favorites across both catalogs in this session.")
+st.caption(f"{len(a)} favorites across both catalogs in your account.")
 st.download_button(
     "Download saved courses",
     a.to_csv(index=False).encode("utf-8-sig"),
